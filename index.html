@@ -6,6 +6,10 @@
   <meta name="theme-color" content="#08090b" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>LUNOWAWE — музыка рядом</title>
+  <meta name="application-name" content="LUNOWAWE" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/lunowawe-icon.png" />
+  <link rel="apple-touch-icon" href="assets/lunowawe-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   <style>
     :root {
@@ -40,10 +44,10 @@
       background: rgba(250,250,251,.78); border-right: 1px solid var(--line);
       backdrop-filter: blur(26px);
     }
-    .brand { display:flex; align-items:center; gap:10px; padding: 0 12px; margin-bottom: 48px; }
-    .brand-mark { width: 31px; height: 31px; border-radius: 9px; color:#fff; display:grid; place-items:center; background: linear-gradient(145deg,#ff647c,#ee1747); box-shadow:0 6px 16px #fa315633; }
-    .brand-mark svg { width:17px; height:17px; }
-    .brand-name { font-size: 19px; font-weight: 750; letter-spacing:-.06em; }
+    .brand { display:flex; align-items:center; gap:9px; padding: 0 12px; margin-bottom: 48px; }
+    .brand-mark { width: 35px; height: 35px; flex:none; border-radius: 11px; display:grid; place-items:center; overflow:hidden; background:radial-gradient(circle at 30% 20%,#2d245c 0%,#11101f 72%); box-shadow:0 7px 19px rgba(93,67,211,.22); }
+    .brand-mark img { width: 43px; height: 43px; object-fit:contain; filter:drop-shadow(0 2px 6px rgba(110,91,255,.32)); }
+    .brand-name { font-size: 15px; font-weight: 820; letter-spacing: .105em; color:#28233b; }
     .nav-label { color:#a0a0a6; font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; padding:0 12px; margin:0 0 10px; }
     .nav { display:grid; gap:5px; }
     .nav-btn { border:0; background:transparent; color:#696970; padding:11px 12px; border-radius:11px; display:flex; align-items:center; gap:13px; font-size:13px; font-weight:580; text-align:left; transition:.2s; }
@@ -205,12 +209,12 @@
     .cloud-setup-note { border:1px dashed #494a52; border-radius:11px; padding:11px 12px; color:#a5a6ad; font-size:10px; line-height:1.5; }
     .cloud-dialog a { color:#ff8194; text-decoration:none; }
     .cloud-dialog a:hover { text-decoration:underline; }
-    .login-gate { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% 20%,#2b1721 0%,#111116 42%,#08090b 78%); color:#f5f5f7; }
+    .login-gate { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% 18%,#211744 0%,#11111b 44%,#08090b 80%); color:#f5f5f7; }
     .login-gate[hidden] { display:none !important; }
-    .login-gate-card { width:min(440px,100%); border:1px solid #ffffff14; border-radius:27px; padding:34px 30px 28px; background:linear-gradient(155deg,#191a20ed,#101115f5); box-shadow:0 28px 100px #0009; text-align:center; }
-    .login-gate-logo { width:58px; height:58px; margin:0 auto 17px; display:grid; place-items:center; border-radius:19px; color:#fff; background:linear-gradient(145deg,#ff647c,#ee1747); box-shadow:0 12px 30px #fa315633; }
-    .login-gate-logo svg { width:27px; height:27px; }
-    .login-gate-brand { font-size:12px; font-weight:850; letter-spacing:.22em; color:#f5a5b4; }
+    .login-gate-card { width:min(440px,100%); border:1px solid #ffffff14; border-radius:27px; padding:31px 30px 28px; background:linear-gradient(155deg,#191a24ed,#101116f5); box-shadow:0 28px 100px #0009; text-align:center; }
+    .login-gate-logo { width:92px; height:76px; margin:0 auto 7px; display:grid; place-items:center; border-radius:0; background:transparent; box-shadow:none; }
+    .login-gate-logo img { width:100%; height:100%; object-fit:contain; filter:drop-shadow(0 9px 22px rgba(99,76,237,.32)); }
+    .login-gate-brand { font-size:12px; font-weight:850; letter-spacing:.24em; color:#d5c9ff; }
     .login-gate-title { margin:22px 0 10px; font-size:clamp(29px,7vw,39px); line-height:1.04; letter-spacing:-.065em; font-weight:790; }
     .login-gate-copy { max-width:315px; margin:0 auto 24px; color:#a5a6af; font-size:13px; line-height:1.6; }
     .telegram-login-btn { width:100%; min-height:53px; display:flex; align-items:center; justify-content:center; gap:11px; border:0; border-radius:14px; background:#229ed9; color:white; font-size:13px; font-weight:780; box-shadow:0 10px 24px #229ed933; transition:transform .18s,filter .18s; }
@@ -555,7 +559,7 @@
 <body>
   <section class="login-gate" id="loginGate" hidden aria-label="Вход в LUNOWAWE">
     <div class="login-gate-card">
-      <div class="login-gate-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg></div>
+      <div class="login-gate-logo" aria-hidden="true"><img src="assets/lunowawe-mark.png" alt="" /></div>
       <div class="login-gate-brand">LUNOWAWE</div>
       <h1 class="login-gate-title">Твоя музыка.<br>Твоя Telegram-учётка.</h1>
       <p class="login-gate-copy">Войди через Telegram, чтобы сохранить медиатеку в облаке и открывать её на любом устройстве.</p>
@@ -566,7 +570,7 @@
   </section>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span class="brand-name">LUNOWAWE</span></div>
+      <div class="brand"><div class="brand-mark"><img src="assets/lunowawe-mark.png" alt="" /></div><span class="brand-name">LUNOWAWE</span></div>
       <div class="nav-label">Меню</div>
       <nav class="nav">
         <button class="nav-btn active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Слушать</button>

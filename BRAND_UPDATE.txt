@@ -1,0 +1,22 @@
+LUNOWAWE — BRAND UPDATE
+
+Содержимое обновления:
+- index.html — обновлены знак в боковой панели и экран входа;
+- assets/lunowawe-mark.png — прозрачный знак для интерфейса;
+- assets/lunowawe-icon.png — иконка приложения и favicon;
+- assets/lunowawe-logo.png — полная версия логотипа;
+- site.webmanifest — имя и иконка веб-приложения;
+- .nojekyll — отключает обработку Jekyll на GitHub Pages.
+
+Как обновить GitHub Pages:
+1. Распакуйте архив.
+2. В репозитории zetdominik-gif/lunowawe откройте Add file → Upload files.
+3. Загрузите index.html, site.webmanifest, .nojekyll и папку assets целиком.
+4. Commit changes.
+5. НЕ заменяйте и НЕ удаляйте существующий supabase-config.js — в нём находятся настройки вашего проекта.
+6. После публикации обновите страницу с очисткой кеша (Ctrl+F5). В Telegram полностью закройте и заново откройте Mini App.
+
+Ссылка сайта остаётся прежней:
+https://zetdominik-gif.github.io/lunowawe/
+
+Для обновления аватара самого Telegram-бота загрузите assets/lunowawe-icon.png через BotFather командой /setuserpic. Это отдельное действие; GitHub не меняет аватар бота автоматически.
