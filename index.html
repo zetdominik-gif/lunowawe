@@ -2,10 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#08090b" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>muse — музыка рядом</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   <style>
     :root {
       --bg: #f5f5f7;
@@ -182,6 +183,27 @@
     .file-choice { width:100%; height:42px; border:1px solid #e5e5e9; border-radius:11px; background:#fff; color:#414149; font-size:11px; font-weight:700; }
     .source-hints { display:flex; gap:7px; flex-wrap:wrap; margin-top:13px; }
     .source-hint { color:#777780; background:#f0f0f3; border-radius:99px; padding:6px 9px; font-size:9px; }
+    .profile-action { width:100%; border:0; border-top:1px solid var(--line); color:inherit; background:transparent; text-align:left; font:inherit; cursor:pointer; border-radius:12px; transition:background .18s; }
+    .profile-action:hover { background:#202126; }
+    .cloud-dialog .dialog-inner { display:grid; gap:13px; }
+    .cloud-status-card { border:1px solid #34353c; background:#101115; border-radius:13px; padding:13px 14px; }
+    .cloud-status-title { display:flex; align-items:center; gap:8px; color:#f3f3f5; font-size:12px; font-weight:750; }
+    .cloud-status-dot { width:8px; height:8px; border-radius:50%; background:#81838c; box-shadow:0 0 0 4px #81838c22; }
+    .cloud-status-dot.online { background:#4bd18b; box-shadow:0 0 0 4px #4bd18b22; }
+    .cloud-status-text { color:#92939b; font-size:11px; line-height:1.55; margin-top:8px; white-space:pre-line; }
+    .cloud-form { display:grid; gap:9px; }
+    .cloud-field-label { color:#a5a6ad; font-size:10px; font-weight:650; }
+    .cloud-input { width:100%; height:43px; padding:0 13px; border:1px solid #34353c; border-radius:10px; outline:0; color:#f3f3f5; background:#0e0f12; font-size:12px; }
+    .cloud-input:focus { border-color:#8c4a59; box-shadow:0 0 0 3px #f34b681c; }
+    .cloud-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .cloud-action-btn { min-height:42px; border:1px solid #34353c; border-radius:11px; background:#202126; color:#e7e7ea; font-size:11px; font-weight:730; }
+    .cloud-action-btn.primary { border-color:var(--red); background:var(--red); color:#fff; }
+    .cloud-action-btn:disabled { opacity:.5; cursor:wait; }
+    .cloud-small-note { color:#777982; font-size:10px; line-height:1.5; }
+    .cloud-only-auth[hidden], .cloud-setup-note[hidden] { display:none !important; }
+    .cloud-setup-note { border:1px dashed #494a52; border-radius:11px; padding:11px 12px; color:#a5a6ad; font-size:10px; line-height:1.5; }
+    .cloud-dialog a { color:#ff8194; text-decoration:none; }
+    .cloud-dialog a:hover { text-decoration:underline; }
     @media (max-width:760px) {
       .external-stage { margin:0 0 25px; padding:13px; }
       .embed-mount .youtube-frame { min-height:210px; }
@@ -405,6 +427,109 @@
     }
     @media (prefers-reduced-motion: reduce) { .full-player.open { animation:none; } }
 
+    /* TELEGRAM MINI APP: responsive viewport, Telegram safe areas and compact player */
+    html, body { min-height:100%; min-height:100dvh; }
+    body.telegram-mode {
+      min-height:var(--tg-viewport-stable-height, 100dvh);
+      background:#08090b;
+      overscroll-behavior-y:contain;
+    }
+    body.telegram-mode .app {
+      min-height:var(--tg-viewport-stable-height, 100dvh);
+      padding-bottom:calc(var(--player-h) + 53px + var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+    }
+    body.telegram-mode .sidebar { display:none; }
+    body.telegram-mode main {
+      margin:0;
+      max-width:none;
+      padding-top:calc(13px + var(--tg-content-safe-area-inset-top, 0px));
+      padding-left:max(15px, var(--tg-content-safe-area-inset-left, 0px));
+      padding-right:max(15px, var(--tg-content-safe-area-inset-right, 0px));
+    }
+    body.telegram-mode .crumb { display:block; color:#888991; }
+    body.telegram-mode .crumb b { color:#f1f1f3; }
+    body.telegram-mode .topbar { margin-bottom:20px; }
+    body.telegram-mode .hero { min-height:235px; }
+    body.telegram-mode .player {
+      bottom:var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+      height:calc(var(--player-h) + 8px);
+      grid-template-columns:minmax(0,1fr) auto;
+      grid-template-rows:minmax(0,1fr) 12px;
+      gap:1px 10px;
+      padding:7px 13px 8px;
+    }
+    body.telegram-mode .now-cover { width:42px;height:42px; }
+    body.telegram-mode .now-title { max-width:min(42vw,210px); }
+    body.telegram-mode .controls { grid-column:2;grid-row:1; }
+    body.telegram-mode .control-row { gap:10px; }
+    body.telegram-mode .control-row .ctrl:nth-child(1),
+    body.telegram-mode .control-row .ctrl:nth-child(5) { display:none; }
+    body.telegram-mode .control-row .ctrl:nth-child(4) { display:grid; }
+    body.telegram-mode .ctrl.play { width:35px;height:35px; }
+    body.telegram-mode .progress-row {
+      grid-column:1 / -1;
+      grid-row:2;
+      display:flex;
+      width:100%;
+      max-width:none;
+      gap:7px;
+      font-size:8px;
+    }
+    body.telegram-mode #progress { height:3px; }
+    body.telegram-mode .player-right { display:none; }
+    body.telegram-mode .mobile-nav {
+      bottom:calc(var(--player-h) + 8px + var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+      padding-left:var(--tg-content-safe-area-inset-left, 0px);
+      padding-right:var(--tg-content-safe-area-inset-right, 0px);
+    }
+    body.telegram-mode .mobile-nav button { min-width:58px;min-height:36px;font-size:10px; }
+    body.telegram-mode .full-player {
+      padding:calc(54px + var(--tg-content-safe-area-inset-top, 0px))
+        max(14px, var(--tg-content-safe-area-inset-right, 0px))
+        calc(18px + var(--tg-content-safe-area-inset-bottom, 0px))
+        max(14px, var(--tg-content-safe-area-inset-left, 0px));
+    }
+    body.telegram-mode .full-close {
+      top:calc(12px + var(--tg-content-safe-area-inset-top, 0px));
+      right:max(14px, var(--tg-content-safe-area-inset-right, 0px));
+    }
+    body.telegram-mode .full-player-card {
+      width:100%;
+      max-height:calc(var(--tg-viewport-stable-height, 100dvh) - 78px - var(--tg-content-safe-area-inset-top, 0px));
+      min-height:0;
+      grid-template-columns:minmax(0,1fr);
+      gap:20px;
+      padding:22px;
+      border-radius:25px;
+      overflow-y:auto;
+      margin:auto 0;
+    }
+    body.telegram-mode .full-cover-art { width:min(64vw, 330px);max-width:none;border-radius:20px; }
+    body.telegram-mode .full-cover-edit { opacity:1; }
+    body.telegram-mode .full-track-title { font-size:clamp(25px,7vw,36px); }
+    body.telegram-mode .full-track-artist { font-size:18px; }
+    body.telegram-mode .full-progress-row { margin-top:23px;gap:9px;font-size:11px; }
+    body.telegram-mode .full-controls { margin-top:17px; }
+    body.telegram-mode .full-controls .ctrl.play { width:62px;height:62px; }
+    body.telegram-mode .full-controls .ctrl svg { width:19px;height:19px; }
+    body.telegram-mode .lyrics-panel { padding-top:16px; }
+    body.telegram-mode .lyrics-text { max-height:34vh;font-size:13px; }
+    body.telegram-mode .add-dialog { max-height:calc(var(--tg-viewport-stable-height, 100dvh) - 32px);overflow-y:auto; }
+    @media (max-width:760px) {
+      body.telegram-mode .topbar { gap:8px; }
+      body.telegram-mode .search { width:min(180px,48vw); }
+      body.telegram-mode .top-actions { gap:7px; }
+    }
+    @media (min-width:761px) {
+      body.telegram-mode .sidebar { display:flex; }
+      body.telegram-mode main { margin-left:var(--sidebar); }
+      body.telegram-mode .player { grid-template-columns:minmax(160px,1fr) minmax(240px,1.2fr) minmax(120px,.5fr);grid-template-rows:1fr; }
+      body.telegram-mode .progress-row { grid-column:auto;grid-row:auto; }
+      body.telegram-mode .player-right { display:flex; }
+      body.telegram-mode .mobile-nav { display:none; }
+      body.telegram-mode .app { padding-bottom:calc(var(--player-h) + var(--tg-content-safe-area-inset-bottom, 0px)); }
+    }
+
   </style>
 </head>
 <body>
@@ -424,7 +549,7 @@
         <button class="nav-btn" id="uploadNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Добавить музыку</button>
       </nav>
       <div class="sidebar-spacer"></div>
-      <div class="profile"><div class="avatar">M</div><div><div class="profile-name">Моя медиатека</div><div class="profile-sub">Память на этом устройстве</div></div></div>
+      <button class="profile profile-action" id="cloudAccountButton" type="button" title="Облачная медиатека"><div class="avatar">M</div><div><div class="profile-name" id="profileName">Моя медиатека</div><div class="profile-sub" id="profileSub">Облако не подключено</div></div></button>
     </aside>
 
     <main>
@@ -433,6 +558,7 @@
         <div class="top-actions">
           <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Найти трек или исполнителя" autocomplete="off" /></label>
           <button class="icon-button" id="uploadTop" title="Добавить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
+          <button class="icon-button" id="cloudTopButton" title="Облачная медиатека"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4.5 4.5 0 0 1-.2-9A6.5 6.5 0 0 1 19 10.5 3.8 3.8 0 0 1 18 18H7Z"/><path d="M9 14.5h6M12 11.5v6"/></svg></button>
         </div>
       </header>
 
@@ -480,7 +606,7 @@
     </main>
   </div>
 
-  <nav class="mobile-nav"><button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Слушать</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>Поиск</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h11M4 20h11"/></svg>Медиатека</button></nav>
+  <nav class="mobile-nav"><button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Слушать</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>Поиск</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h11M4 20h11"/></svg>Медиатека</button><button data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Любимые</button></nav>
 
   <footer class="player">
     <div class="now-playing" id="nowPlayingOpen" title="Открыть полноэкранный плеер">
@@ -521,6 +647,38 @@
       <button class="file-choice" id="chooseCoverForCurrent" type="button">Добавить обложку выбранному треку</button>
     </div>
   </dialog>
+  <dialog class="add-dialog cloud-dialog" id="cloudDialog">
+    <div class="dialog-inner">
+      <div class="dialog-top">
+        <div>
+          <div class="dialog-title">Облачная медиатека</div>
+          <div class="dialog-subtitle">Войди в один аккаунт на всех устройствах — треки, обложки, избранное и тексты будут синхронизироваться.</div>
+        </div>
+        <button class="dialog-close" id="closeCloudDialog" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="cloud-status-card">
+        <div class="cloud-status-title"><span class="cloud-status-dot" id="cloudStatusDot"></span><span id="cloudStatusTitle">Облако не настроено</span></div>
+        <div class="cloud-status-text" id="cloudStatusText">Подключи Supabase, чтобы включить синхронизацию.</div>
+      </div>
+      <div class="cloud-setup-note" id="cloudSetupNote">Сначала создай проект Supabase, выполни файл <b>supabase_setup.sql</b> и заполни <b>supabase-config.js</b>. Подробная инструкция находится в <b>CLOUD_SETUP.txt</b>.</div>
+      <div class="cloud-form" id="cloudAuthForm">
+        <label class="cloud-field-label" for="cloudEmail">Электронная почта</label>
+        <input class="cloud-input" id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
+        <label class="cloud-field-label" for="cloudPassword">Пароль (не менее 8 символов)</label>
+        <input class="cloud-input" id="cloudPassword" type="password" autocomplete="current-password" placeholder="••••••••" minlength="8" />
+        <div class="cloud-actions">
+          <button class="cloud-action-btn primary" id="cloudSignInBtn" type="button">Войти</button>
+          <button class="cloud-action-btn" id="cloudSignUpBtn" type="button">Создать аккаунт</button>
+        </div>
+      </div>
+      <div class="cloud-actions cloud-only-auth" id="cloudAccountActions" hidden>
+        <button class="cloud-action-btn primary" id="cloudSyncBtn" type="button">Синхронизировать</button>
+        <button class="cloud-action-btn" id="cloudSignOutBtn" type="button">Выйти</button>
+      </div>
+      <div class="cloud-small-note">Аудиофайлы загружаются в приватное хранилище аккаунта. Максимальный размер одного файла на бесплатном плане Supabase — 50 МБ. Не используй чужие пароли и не публикуй секретные ключи.</div>
+    </div>
+  </dialog>
+
   <section class="full-player" id="fullPlayer" aria-hidden="true" aria-label="Полноэкранный плеер">
     <button class="full-close" id="closeFullPlayer" type="button" title="Свернуть плеер" aria-label="Свернуть плеер"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5M3 3l7 7M16 3h5v5m0-5-7 7M3 16v5h5m-5 0 7-7m14 2v5h-5m5 0-7-7"/></svg></button>
     <div class="full-player-card">
@@ -562,6 +720,8 @@
   <audio id="audio"></audio>
   <div class="toast" id="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
   <script>
     const $ = (selector) => document.querySelector(selector);
     const audio = $('#audio');
@@ -589,11 +749,98 @@
     let previousSpotifyPlaying = false;
     let lyricResults = [];
     let lyricSearchRequest = 0;
+    let cloudClient = null;
+    let cloudSession = null;
+    let cloudUser = null;
+    let cloudConfigured = false;
+    let cloudPulling = false;
+    let cloudPushQueue = Promise.resolve();
+    let cloudLastSyncedAt = null;
+    let telegramDisplayName = 'Моя медиатека';
 
+    // Telegram Mini App integration. initDataUnsafe is used for display only;
+    // any future account/server authorization must validate raw initData on the backend.
+    const telegramApp = window.Telegram?.WebApp || null;
+
+    function updateTelegramBackButton() {
+      if (!telegramApp?.BackButton) return;
+      const shouldShow = $('#addDialog').open || $('#cloudDialog').open || $('#fullPlayer').classList.contains('open') || currentView !== 'home';
+      if (shouldShow) telegramApp.BackButton.show();
+      else telegramApp.BackButton.hide();
+    }
+
+    function handleTelegramBack() {
+      if ($('#cloudDialog').open) {
+        $('#cloudDialog').close();
+        updateTelegramBackButton();
+        return;
+      }
+      if ($('#addDialog').open) {
+        $('#addDialog').close();
+        updateTelegramBackButton();
+        return;
+      }
+      if ($('#fullPlayer').classList.contains('open')) {
+        closeFullPlayer();
+        return;
+      }
+      if (currentView !== 'home') {
+        setView('home');
+        return;
+      }
+      telegramApp?.close();
+    }
+
+    function applyTelegramAppTheme() {
+      if (!telegramApp) return;
+      // muse keeps its signature dark palette; Telegram's chrome is matched to it.
+      try {
+        telegramApp.setHeaderColor?.('#08090b');
+        telegramApp.setBackgroundColor?.('#08090b');
+        telegramApp.setBottomBarColor?.('#08090b');
+      } catch (_) {}
+    }
+
+    function initializeTelegramApp() {
+      if (!telegramApp) return;
+      document.body.classList.add('telegram-mode');
+      applyTelegramAppTheme();
+      try {
+        telegramApp.ready?.();
+        telegramApp.expand?.();
+      } catch (error) {
+        console.warn('Telegram WebApp initialization:', error);
+      }
+
+      // Display-only personalization. Do not trust initDataUnsafe for server access or permissions.
+      const user = telegramApp.initDataUnsafe?.user;
+      if (user) {
+        const displayName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim() || user.username || 'Пользователь Telegram';
+        telegramDisplayName = displayName;
+        $('#profileName').textContent = displayName;
+        $('#profileSub').textContent = 'Облако не подключено';
+        const initial = (user.first_name || user.username || 'M').trim().charAt(0).toUpperCase();
+        $('.avatar').textContent = initial;
+      }
+
+      telegramApp.onEvent?.('themeChanged', applyTelegramAppTheme);
+      telegramApp.onEvent?.('viewportChanged', () => {
+        const stableHeight = telegramApp.viewportStableHeight || telegramApp.viewportHeight;
+        if (stableHeight) document.documentElement.style.setProperty('--muse-telegram-height', `${stableHeight}px`);
+      });
+      telegramApp.BackButton?.onClick(handleTelegramBack);
+      updateTelegramBackButton();
+    }
+
+    initializeTelegramApp();
     const icons = {
       play: '<path d="m8 5 11 7-11 7z"/>',
       pause: '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>',
     };
+
+    function tgHaptic(style = 'light') {
+      try { telegramApp?.HapticFeedback?.impactOccurred?.(style); } catch (_) {}
+    }
 
     function toast(message) {
       const el = $('#toast');
@@ -662,6 +909,8 @@
         artist: track.artist || '',
         url: track.type === 'local' ? '' : (track.url || ''),
         fileBlob: track.type === 'local' ? (track.fileBlob || track.file || null) : null,
+        cloudAudioPath: track.cloudAudioPath || '',
+        cloudCoverPath: track.cloudCoverPath || '',
         cover: track.cover || '',
         lyrics: track.lyrics || '',
         syncedLyrics: track.syncedLyrics || '',
@@ -699,18 +948,22 @@
       await transactionFinished(tx);
     }
 
-    function saveExternalTracks() {
-      // Keep a small compatibility copy of streaming links in localStorage. Audio blobs live in IndexedDB.
+    function saveExternalTracks(options = {}) {
+      // IndexedDB remains the offline cache. If the user is signed in, the same library is also pushed to the cloud.
       try {
         const external = tracks.filter(t => t.type !== 'local').map(t => toStorageRecord(t, 0));
         localStorage.setItem('muse-external-tracks', JSON.stringify(external));
       } catch (_) {
-        // IndexedDB remains the primary store; this compatibility cache is optional.
+        // IndexedDB remains the primary local store; this compatibility cache is optional.
       }
       persistQueue = persistQueue.catch(() => {}).then(writeLibraryRecords);
-      return persistQueue.catch(error => {
+      return persistQueue.then(async () => {
+        if (!options.skipCloud && cloudUser && cloudClient && !cloudPulling) {
+          await queueCloudPush();
+        }
+      }).catch(error => {
         console.error('muse storage error:', error);
-        toast(error.message || 'Не удалось сохранить медиатеку на этом устройстве.');
+        toast(error.message || 'Не удалось сохранить медиатеку.');
       });
     }
 
@@ -735,10 +988,15 @@
         const track = { ...record, id: record.id || makeTrackId() };
         if (track.type === 'local') {
           const blob = track.fileBlob || track.file || null;
-          if (!blob) return null;
-          track.fileBlob = blob;
-          track.file = undefined;
-          track.url = URL.createObjectURL(blob);
+          if (blob) {
+            track.fileBlob = blob;
+            track.file = undefined;
+            track.url = URL.createObjectURL(blob);
+          } else if (track.cloudAudioPath) {
+            track.fileBlob = null;
+            track.url = '';
+            track.cloudPlaceholder = true;
+          } else return null;
         }
         return track;
       }).filter(Boolean);
@@ -749,9 +1007,10 @@
       } catch (_) {}
 
       renderLibrary($('#searchInput').value);
-      if (tracks.length) selectTrack(0, false);
+      const firstPlayable = tracks.findIndex(t => t.type !== 'local' || t.url || t.fileBlob);
+      if (firstPlayable >= 0) selectTrack(firstPlayable, false);
       // Migrate old browser-local link data into IndexedDB and persist restored metadata.
-      await saveExternalTracks();
+      await saveExternalTracks({ skipCloud:true });
     }
 
     function parseExternalUrl(rawValue) {
@@ -927,13 +1186,13 @@
         $('#mainSectionSub').textContent = 'Всё, что хочется переслушивать';
       } else if (currentView === 'library') {
         $('#mainSectionTitle').textContent = 'Твоя медиатека';
-        $('#mainSectionSub').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} на этом устройстве`;
+        $('#mainSectionSub').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}${cloudUser ? ' · облако подключено' : ' на этом устройстве'}`;
       } else if (currentView === 'search') {
         $('#mainSectionTitle').textContent = 'Результаты поиска';
         $('#mainSectionSub').textContent = query ? `По запросу «${filter}»` : 'Начни вводить название или исполнителя';
       } else {
         $('#mainSectionTitle').textContent = tracks.length ? 'Твоя медиатека' : 'Недавно добавленное';
-        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} · ссылки сохраняются в этом браузере` : 'Небольшая подборка для хорошего настроения';
+        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} · ${cloudUser ? 'синхронизировано с облаком' : 'сохранено на этом устройстве'}` : 'Небольшая подборка для хорошего настроения';
       }
       if (!tracks.length && !query && currentView !== 'favorites' && currentView !== 'library') {
         grid.innerHTML = `
@@ -1035,6 +1294,7 @@
       syncFullPlayer();
       $('#fullPlayer').classList.add('open');
       $('#fullPlayer').setAttribute('aria-hidden', 'false');
+      updateTelegramBackButton();
       if (['apple', 'spotify'].includes(tracks[currentIndex]?.type)) {
         const frame = $('#embedMount').querySelector('iframe');
         if (frame) { $('#fullNativePlayer').replaceChildren(frame); $('#fullNativePlayer').hidden = false; }
@@ -1049,6 +1309,7 @@
       $('#fullNativePlayer').hidden = true;
       $('#fullPlayer').classList.remove('open');
       $('#fullPlayer').setAttribute('aria-hidden', 'true');
+      updateTelegramBackButton();
     }
 
     async function fileToCoverDataUrl(file) {
@@ -1076,6 +1337,7 @@
       if (!track) { toast('Сначала выбери трек'); return; }
       try {
         track.cover = await fileToCoverDataUrl(file);
+        track.cloudCoverPath = '';
         saveExternalTracks();
         if (index === currentIndex) {
           setCoverElement($('#nowCover'), track, 'm.');
@@ -1448,6 +1710,7 @@
     }
 
     function selectTrack(index, autoplay = true) {
+      tgHaptic('soft');
       if (!tracks.length) { toast('Сначала добавь музыку'); return; }
       currentIndex = (index + tracks.length) % tracks.length;
       const track = tracks[currentIndex];
@@ -1480,6 +1743,7 @@
     }
 
     function playPause() {
+      tgHaptic('light');
       const track = tracks[currentIndex];
       if (!track) {
         if (tracks.length) selectTrack(0);
@@ -1538,12 +1802,14 @@
       $('#hero').style.display = view === 'home' ? '' : 'none';
       $('#searchInput').placeholder = view === 'search' ? 'Введи название трека' : 'Найти трек или исполнителя';
       renderLibrary($('#searchInput').value);
+      updateTelegramBackButton();
     }
 
     function openAddDialog() {
       const dialog = $('#addDialog');
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
+      updateTelegramBackButton();
       setTimeout(() => $('#linkInput').focus(), 50);
     }
 
@@ -1566,7 +1832,7 @@
         ? 'Источник текста: <a href="https://lrclib.net/" target="_blank" rel="noopener noreferrer">LRCLIB</a>.'
         : 'Можно <a href="https://lrclib.net/" target="_blank" rel="noopener noreferrer">найти текст через LRCLIB</a> или добавить свой.';
       $('#lyricsStatus').textContent = text
-        ? (track?.lyricsSource === 'LRCLIB' ? 'Текст сохранён в медиатеке на этом устройстве.' : 'Текст сохранён для этого трека.')
+        ? (track?.lyricsSource === 'LRCLIB' ? cloudUser ? 'Текст сохранён в облачной медиатеке.' : 'Текст сохранён в медиатеке на этом устройстве.' : 'Текст сохранён для этого трека.')
         : 'Текст пока не добавлен. Нажми «Найти текст» или вставь его вручную.';
     }
 
@@ -1695,9 +1961,282 @@
       toast('Текст сохранён в медиатеке');
     }
 
+    // CLOUD LIBRARY (Supabase Auth + Postgres + private Storage)
+    function cloudSetStatus(title, message, online = false) {
+      $('#cloudStatusTitle').textContent = title;
+      $('#cloudStatusText').textContent = message;
+      $('#cloudStatusDot').classList.toggle('online', !!online);
+    }
+
+    function updateCloudUI() {
+      const signedIn = !!cloudUser;
+      $('#cloudSetupNote').hidden = cloudConfigured;
+      $('#cloudAuthForm').hidden = !cloudConfigured || signedIn;
+      $('#cloudAccountActions').hidden = !signedIn;
+      $('#cloudAccountButton').classList.toggle('cloud-connected', signedIn);
+      $('#cloudTopButton').style.color = signedIn ? 'var(--red)' : '';
+      $('#profileName').textContent = signedIn ? (cloudUser.email || telegramDisplayName || 'Мой аккаунт') : telegramDisplayName;
+      $('#profileSub').textContent = signedIn ? 'Облачная медиатека подключена' : (cloudConfigured ? 'Войти для синхронизации' : 'Облако не настроено');
+      const initial = (signedIn ? (cloudUser.email || 'M') : (telegramDisplayName || 'M')).trim().charAt(0).toUpperCase();
+      $('.avatar').textContent = initial;
+      if (!cloudConfigured) {
+        cloudSetStatus('Облако не настроено', 'Добавь URL проекта и публичный ключ Supabase в supabase-config.js, затем опубликуй файл вместе с index.html.', false);
+      } else if (signedIn) {
+        const synced = cloudLastSyncedAt ? `Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleString()}.` : 'Аккаунт авторизован.';
+        cloudSetStatus('Аккаунт подключён', `${cloudUser.email || 'Пользователь'}\n${synced} Треки, обложки, избранное и тексты синхронизируются.`, true);
+      } else {
+        cloudSetStatus('Готово к входу', 'Создай аккаунт или войди с тем же email на другом устройстве.', false);
+      }
+    }
+
+    function openCloudDialog() {
+      updateCloudUI();
+      const dialog = $('#cloudDialog');
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+      updateTelegramBackButton();
+    }
+
+    function cloudBusy(busy) {
+      for (const id of ['cloudSignInBtn', 'cloudSignUpBtn', 'cloudSyncBtn', 'cloudSignOutBtn']) {
+        const button = $('#' + id);
+        if (button) button.disabled = !!busy;
+      }
+    }
+
+    function getCloudCredentials() {
+      const email = $('#cloudEmail').value.trim().toLowerCase();
+      const password = $('#cloudPassword').value;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Введи корректный адрес электронной почты.');
+      if (password.length < 8) throw new Error('Пароль должен содержать не менее 8 символов.');
+      return { email, password };
+    }
+
+    async function cloudSignUp() {
+      if (!cloudClient) { toast('Сначала настрой Supabase в supabase-config.js'); return; }
+      let credentials;
+      try { credentials = getCloudCredentials(); } catch (error) { toast(error.message); return; }
+      cloudBusy(true);
+      cloudSetStatus('Создаём аккаунт…', 'Подключаем безопасное облачное хранилище.', false);
+      try {
+        const { data, error } = await cloudClient.auth.signUp(credentials);
+        if (error) throw error;
+        if (data.session) {
+          cloudSession = data.session;
+          cloudUser = data.user;
+          updateCloudUI();
+          await uploadLibraryToCloud();
+          await pullCloudLibrary();
+          toast('Аккаунт создан. Медиатека этого устройства загружена в облако.');
+        } else {
+          cloudSetStatus('Проверь почту', 'Supabase отправил письмо для подтверждения регистрации. Подтверди адрес, затем войди в аккаунт.', false);
+          toast('Письмо для подтверждения отправлено');
+        }
+      } catch (error) {
+        cloudSetStatus('Не удалось создать аккаунт', error.message || 'Проверь настройки Supabase.', false);
+        toast(error.message || 'Ошибка регистрации');
+      } finally { cloudBusy(false); }
+    }
+
+    async function cloudSignIn() {
+      if (!cloudClient) { toast('Сначала настрой Supabase в supabase-config.js'); return; }
+      let credentials;
+      try { credentials = getCloudCredentials(); } catch (error) { toast(error.message); return; }
+      cloudBusy(true);
+      cloudSetStatus('Входим в аккаунт…', 'Загружаем твою облачную медиатеку.', false);
+      try {
+        const { data, error } = await cloudClient.auth.signInWithPassword(credentials);
+        if (error) throw error;
+        cloudSession = data.session;
+        cloudUser = data.user;
+        updateCloudUI();
+        await pullCloudLibrary();
+        await uploadLibraryToCloud();
+        toast('Вход выполнен. Медиатека синхронизирована.');
+      } catch (error) {
+        cloudSetStatus('Не удалось войти', error.message || 'Проверь email и пароль.', false);
+        toast(error.message || 'Ошибка входа');
+      } finally { cloudBusy(false); }
+    }
+
+    async function cloudSignOut() {
+      if (!cloudClient) return;
+      cloudBusy(true);
+      try {
+        const { error } = await cloudClient.auth.signOut();
+        if (error) throw error;
+        cloudSession = null;
+        cloudUser = null;
+        cloudLastSyncedAt = null;
+        updateCloudUI();
+        toast('Вышел из облачного аккаунта. Локальная копия осталась на устройстве.');
+      } catch (error) { toast(error.message || 'Не удалось выйти'); }
+      finally { cloudBusy(false); }
+    }
+
+    function queueCloudPush() {
+      cloudPushQueue = cloudPushQueue.catch(() => {}).then(uploadLibraryToCloud).catch(error => {
+        cloudSetStatus('Ошибка синхронизации', error.message || 'Не удалось сохранить данные в облаке.', false);
+        throw error;
+      });
+      return cloudPushQueue;
+    }
+
+    async function uploadLibraryToCloud() {
+      if (!cloudClient || !cloudUser || cloudPulling) return;
+      const userId = cloudUser.id;
+      cloudSetStatus('Сохраняем в облако…', 'Загружаем изменения медиатеки.', true);
+      const rows = [];
+      for (let index = 0; index < tracks.length; index++) {
+        const track = tracks[index];
+        if (!track.id) track.id = makeTrackId();
+        let audioPath = track.cloudAudioPath || null;
+        let coverPath = track.cloudCoverPath || null;
+
+        if (track.type === 'local' && track.fileBlob && !audioPath) {
+          if (track.fileBlob.size > 50 * 1024 * 1024) throw new Error(`Файл «${track.name}» больше 50 МБ. Бесплатный тариф Supabase не принимает такие файлы.`);
+          const ext = (track.fileBlob.name?.split('.').pop() || 'audio').toLowerCase().replace(/[^a-z0-9]/g, '') || 'audio';
+          audioPath = `${userId}/${track.id}.${ext}`;
+          const { error } = await cloudClient.storage.from('muse-audio').upload(audioPath, track.fileBlob, {
+            upsert: true, cacheControl: '3600', contentType: track.fileBlob.type || 'application/octet-stream'
+          });
+          if (error) throw new Error(`Не удалось загрузить «${track.name}»: ${error.message}`);
+          track.cloudAudioPath = audioPath;
+        }
+
+        if (track.cover && track.cover.startsWith('data:') && !coverPath) {
+          const coverBlob = await (await fetch(track.cover)).blob();
+          coverPath = `${userId}/${track.id}.jpg`;
+          const { error } = await cloudClient.storage.from('muse-covers').upload(coverPath, coverBlob, {
+            upsert: true, cacheControl: '3600', contentType: coverBlob.type || 'image/jpeg'
+          });
+          if (error) throw new Error(`Не удалось загрузить обложку «${track.name}»: ${error.message}`);
+          track.cloudCoverPath = coverPath;
+        }
+
+        const metadata = {
+          videoId: track.videoId || '', playlistId: track.playlistId || '', isCollection: !!track.isCollection,
+          spotifyId: track.spotifyId || '', spotifyKind: track.spotifyKind || '', spotifyUri: track.spotifyUri || '',
+          appleKind: track.appleKind || '', appleEmbedUrl: track.appleEmbedUrl || '',
+          lyrics: track.lyrics || '', syncedLyrics: track.syncedLyrics || '',
+          lyricsSource: track.lyricsSource || '', lyricsId: track.lyricsId || '', color: track.color || 1
+        };
+        rows.push({
+          user_id: userId, track_id: track.id, sort_order: index,
+          type: track.type, source: track.source || '', name: track.name || 'Без названия', artist: track.artist || '',
+          external_url: track.type === 'local' ? null : (track.url || null),
+          audio_path: audioPath, cover_path: coverPath,
+          cover_url: coverPath ? null : (track.cover && !track.cover.startsWith('data:') ? track.cover : null),
+          liked: !!track.liked, metadata
+        });
+      }
+
+      if (rows.length) {
+        const { error } = await cloudClient.from('muse_tracks').upsert(rows, { onConflict:'user_id,track_id' });
+        if (error) throw new Error(`Не удалось синхронизировать медиатеку: ${error.message}`);
+      }
+      cloudLastSyncedAt = Date.now();
+      await writeLibraryRecords(); // Keep cloud object paths in the local recovery cache.
+      updateCloudUI();
+      $('#cloudStatusText').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек сохранён' : 'треков сохранено'} в облаке. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
+    }
+
+    async function pullCloudLibrary() {
+      if (!cloudClient || !cloudUser) return;
+      cloudPulling = true;
+      try {
+        cloudSetStatus('Загружаем медиатеку…', 'Получаем треки и обложки из твоего аккаунта.', true);
+        const { data: rows, error } = await cloudClient.from('muse_tracks').select('*').order('sort_order', { ascending:true });
+        if (error) throw new Error(`Не удалось прочитать облачную медиатеку: ${error.message}`);
+        const localById = new Map(tracks.map(track => [track.id, track]));
+        const cloudTracks = [];
+        for (const row of (rows || [])) {
+          const existing = localById.get(row.track_id);
+          const metadata = row.metadata || {};
+          let audioUrl = '';
+          let coverUrl = row.cover_url || '';
+          if (row.audio_path) {
+            const { data, error: signedError } = await cloudClient.storage.from('muse-audio').createSignedUrl(row.audio_path, 3600);
+            if (signedError) throw new Error(`Не удалось открыть аудиофайл «${row.name}»: ${signedError.message}`);
+            audioUrl = data?.signedUrl || '';
+          }
+          if (row.cover_path) {
+            const { data, error: coverError } = await cloudClient.storage.from('muse-covers').createSignedUrl(row.cover_path, 3600);
+            if (coverError) throw new Error(`Не удалось открыть обложку «${row.name}»: ${coverError.message}`);
+            coverUrl = data?.signedUrl || '';
+          }
+          cloudTracks.push({
+            ...metadata, id:row.track_id, type:row.type, source:row.source || '', name:row.name || 'Без названия', artist:row.artist || '',
+            url: row.type === 'local' ? (existing?.fileBlob ? existing.url : audioUrl) : (row.external_url || ''),
+            fileBlob: existing?.fileBlob || null, cover: coverUrl || (existing?.cover?.startsWith('data:') ? existing.cover : ''),
+            cloudAudioPath:row.audio_path || '', cloudCoverPath:row.cover_path || '', liked:!!row.liked,
+            cloudPlaceholder:row.type === 'local' && !audioUrl && !existing?.fileBlob, color:metadata.color || 1
+          });
+        }
+        const cloudIds = new Set(cloudTracks.map(track => track.id));
+        const localOnly = tracks.filter(track => !cloudIds.has(track.id));
+        tracks.splice(0, tracks.length, ...cloudTracks, ...localOnly);
+        currentIndex = -1;
+        renderLibrary($('#searchInput').value);
+        if (tracks.length) selectTrack(0, false);
+        await saveExternalTracks({ skipCloud:true });
+        cloudLastSyncedAt = Date.now();
+        updateCloudUI();
+        $('#cloudStatusText').textContent = `${rows?.length || 0} ${rows?.length === 1 ? 'трек загружен' : 'треков загружено'} из облака. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
+      } catch (error) {
+        console.error('Cloud sync error:', error);
+        cloudSetStatus('Ошибка синхронизации', error.message || 'Проверь SQL-настройки и Storage buckets.', false);
+        toast(error.message || 'Не удалось загрузить облачную медиатеку');
+        throw error;
+      } finally {
+        cloudPulling = false;
+      }
+    }
+
+    async function initializeCloud() {
+      const config = window.MUSE_SUPABASE_CONFIG || {};
+      cloudConfigured = !!(config.url && config.anonKey && !String(config.url).includes('YOUR_PROJECT') && !String(config.anonKey).includes('PASTE_') && window.supabase?.createClient);
+      if (!cloudConfigured) { updateCloudUI(); return; }
+      try {
+        cloudClient = window.supabase.createClient(config.url, config.anonKey);
+        const { data, error } = await cloudClient.auth.getSession();
+        if (error) throw error;
+        cloudSession = data.session;
+        cloudUser = data.session?.user || null;
+        updateCloudUI();
+        if (cloudUser) await pullCloudLibrary();
+        cloudClient.auth.onAuthStateChange((_event, session) => {
+          cloudSession = session;
+          cloudUser = session?.user || null;
+          updateCloudUI();
+          // Initial load and explicit sign-in already trigger a pull; avoid racing duplicate reads here.
+        });
+      } catch (error) {
+        console.error('Supabase initialization:', error);
+        cloudSetStatus('Не удалось подключить Supabase', error.message || 'Проверь URL и публичный ключ.', false);
+      }
+    }
+
+    // Cloud account controls
+    $('#cloudAccountButton').addEventListener('click', openCloudDialog);
+    $('#cloudTopButton').addEventListener('click', openCloudDialog);
+    $('#closeCloudDialog').addEventListener('click', () => $('#cloudDialog').close());
+    $('#cloudDialog').addEventListener('close', updateTelegramBackButton);
+    $('#cloudDialog').addEventListener('click', event => { if (event.target === $('#cloudDialog')) $('#cloudDialog').close(); });
+    $('#cloudSignUpBtn').addEventListener('click', cloudSignUp);
+    $('#cloudSignInBtn').addEventListener('click', cloudSignIn);
+    $('#cloudSyncBtn').addEventListener('click', async () => {
+      cloudBusy(true);
+      try { await pullCloudLibrary(); await uploadLibraryToCloud(); toast('Облачная медиатека обновлена'); }
+      catch (error) { cloudSetStatus('Ошибка синхронизации', error.message || 'Не удалось синхронизировать данные.', false); toast(error.message || 'Ошибка синхронизации'); }
+      finally { cloudBusy(false); }
+    });
+    $('#cloudSignOutBtn').addEventListener('click', cloudSignOut);
+
     // Import controls
     ['uploadNav', 'uploadTop', 'heroUpload'].forEach(id => $('#' + id).addEventListener('click', openAddDialog));
     $('#closeAddDialog').addEventListener('click', () => $('#addDialog').close());
+    $('#addDialog').addEventListener('close', updateTelegramBackButton);
     $('#addDialog').addEventListener('click', event => { if (event.target === $('#addDialog')) $('#addDialog').close(); });
     $('#chooseFiles').addEventListener('click', () => { $('#addDialog').close(); fileInput.click(); });
     $('#linkForm').addEventListener('submit', event => {
@@ -1837,9 +2376,10 @@
     });
 
     renderLibrary();
-    initializeLibrary().catch(error => {
+    initializeLibrary().then(() => initializeCloud()).catch(error => {
       console.error(error);
       toast('Не удалось восстановить медиатеку. Проверь настройки хранилища браузера.');
+      initializeCloud();
     });
   </script>
 </body>
