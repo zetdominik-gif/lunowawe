@@ -9,6 +9,6 @@
   - NEVER put service_role, secret API keys, database passwords, or your Telegram bot token here.
 */
 window.MUSE_SUPABASE_CONFIG = {
-  url: "https://jdpqvcpsaaqxzveusmbu.supabase.com",
+  url: "https://jdpqvcpsaaqxzveusmbu.supabase.co",
   anonKey: "sb_publishable_g0wKUy5ssoconaRBVfNN3g_pHesUqWB"
 };
