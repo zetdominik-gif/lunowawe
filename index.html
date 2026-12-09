@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#08090b" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>muse — музыка рядом</title>
+  <title>LUNOWAWE — музыка рядом</title>
   <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
   <style>
     :root {
@@ -186,6 +186,7 @@
     .profile-action { width:100%; border:0; border-top:1px solid var(--line); color:inherit; background:transparent; text-align:left; font:inherit; cursor:pointer; border-radius:12px; transition:background .18s; }
     .profile-action:hover { background:#202126; }
     .cloud-dialog .dialog-inner { display:grid; gap:13px; }
+    .cloud-form[hidden] { display:none !important; }
     .cloud-status-card { border:1px solid #34353c; background:#101115; border-radius:13px; padding:13px 14px; }
     .cloud-status-title { display:flex; align-items:center; gap:8px; color:#f3f3f5; font-size:12px; font-weight:750; }
     .cloud-status-dot { width:8px; height:8px; border-radius:50%; background:#81838c; box-shadow:0 0 0 4px #81838c22; }
@@ -204,6 +205,25 @@
     .cloud-setup-note { border:1px dashed #494a52; border-radius:11px; padding:11px 12px; color:#a5a6ad; font-size:10px; line-height:1.5; }
     .cloud-dialog a { color:#ff8194; text-decoration:none; }
     .cloud-dialog a:hover { text-decoration:underline; }
+    .login-gate { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); background:radial-gradient(ellipse at 50% 20%,#2b1721 0%,#111116 42%,#08090b 78%); color:#f5f5f7; }
+    .login-gate[hidden] { display:none !important; }
+    .login-gate-card { width:min(440px,100%); border:1px solid #ffffff14; border-radius:27px; padding:34px 30px 28px; background:linear-gradient(155deg,#191a20ed,#101115f5); box-shadow:0 28px 100px #0009; text-align:center; }
+    .login-gate-logo { width:58px; height:58px; margin:0 auto 17px; display:grid; place-items:center; border-radius:19px; color:#fff; background:linear-gradient(145deg,#ff647c,#ee1747); box-shadow:0 12px 30px #fa315633; }
+    .login-gate-logo svg { width:27px; height:27px; }
+    .login-gate-brand { font-size:12px; font-weight:850; letter-spacing:.22em; color:#f5a5b4; }
+    .login-gate-title { margin:22px 0 10px; font-size:clamp(29px,7vw,39px); line-height:1.04; letter-spacing:-.065em; font-weight:790; }
+    .login-gate-copy { max-width:315px; margin:0 auto 24px; color:#a5a6af; font-size:13px; line-height:1.6; }
+    .telegram-login-btn { width:100%; min-height:53px; display:flex; align-items:center; justify-content:center; gap:11px; border:0; border-radius:14px; background:#229ed9; color:white; font-size:13px; font-weight:780; box-shadow:0 10px 24px #229ed933; transition:transform .18s,filter .18s; }
+    .telegram-login-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .telegram-login-btn:disabled { opacity:.55; cursor:wait; transform:none; }
+    .telegram-login-btn svg { width:21px; height:21px; flex:none; }
+    .login-gate-status { min-height:18px; margin:13px 0 0; color:#92939b; font-size:10px; line-height:1.5; }
+    .login-gate-status.error { color:#ff8799; }
+    .login-gate-foot { margin-top:23px; color:#686a74; font-size:10px; line-height:1.5; }
+    .cloud-auth-copy { color:#a5a6ad; font-size:11px; line-height:1.55; }
+    .cloud-auth-copy strong { color:#f3f3f5; }
+    .cloud-dialog .telegram-login-btn { min-height:46px; border-radius:11px; font-size:11px; }
+    @media (max-width:480px) { .login-gate-card { padding:30px 22px 24px; border-radius:23px; } }
     @media (max-width:760px) {
       .external-stage { margin:0 0 25px; padding:13px; }
       .embed-mount .youtube-frame { min-height:210px; }
@@ -533,9 +553,20 @@
   </style>
 </head>
 <body>
+  <section class="login-gate" id="loginGate" hidden aria-label="Вход в LUNOWAWE">
+    <div class="login-gate-card">
+      <div class="login-gate-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg></div>
+      <div class="login-gate-brand">LUNOWAWE</div>
+      <h1 class="login-gate-title">Твоя музыка.<br>Твоя Telegram-учётка.</h1>
+      <p class="login-gate-copy">Войди через Telegram, чтобы сохранить медиатеку в облаке и открывать её на любом устройстве.</p>
+      <button class="telegram-login-btn" id="loginTelegramBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Продолжить через Telegram</button>
+      <div class="login-gate-status" id="loginGateStatus">После подтверждения ты автоматически вернёшься в приложение.</div>
+      <div class="login-gate-foot">Без отдельного пароля. Авторизация защищена Telegram и Supabase.</div>
+    </div>
+  </section>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span class="brand-name">muse</span></div>
+      <div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><span class="brand-name">LUNOWAWE</span></div>
       <div class="nav-label">Меню</div>
       <nav class="nav">
         <button class="nav-btn active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Слушать</button>
@@ -554,7 +585,7 @@
 
     <main>
       <header class="topbar">
-        <div class="crumb">muse <span style="color:#c3c3c8">/</span> <b id="crumbTitle">Слушать</b></div>
+        <div class="crumb">LUNOWAWE <span style="color:#c3c3c8">/</span> <b id="crumbTitle">Слушать</b></div>
         <div class="top-actions">
           <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Найти трек или исполнителя" autocomplete="off" /></label>
           <button class="icon-button" id="uploadTop" title="Добавить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
@@ -652,7 +683,7 @@
       <div class="dialog-top">
         <div>
           <div class="dialog-title">Облачная медиатека</div>
-          <div class="dialog-subtitle">Войди в один аккаунт на всех устройствах — треки, обложки, избранное и тексты будут синхронизироваться.</div>
+          <div class="dialog-subtitle">Войди через Telegram — треки, обложки, избранное и тексты будут синхронизироваться на всех устройствах.</div>
         </div>
         <button class="dialog-close" id="closeCloudDialog" type="button" aria-label="Закрыть">×</button>
       </div>
@@ -662,20 +693,14 @@
       </div>
       <div class="cloud-setup-note" id="cloudSetupNote">Сначала создай проект Supabase, выполни файл <b>supabase_setup.sql</b> и заполни <b>supabase-config.js</b>. Подробная инструкция находится в <b>CLOUD_SETUP.txt</b>.</div>
       <div class="cloud-form" id="cloudAuthForm">
-        <label class="cloud-field-label" for="cloudEmail">Электронная почта</label>
-        <input class="cloud-input" id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com" />
-        <label class="cloud-field-label" for="cloudPassword">Пароль (не менее 8 символов)</label>
-        <input class="cloud-input" id="cloudPassword" type="password" autocomplete="current-password" placeholder="••••••••" minlength="8" />
-        <div class="cloud-actions">
-          <button class="cloud-action-btn primary" id="cloudSignInBtn" type="button">Войти</button>
-          <button class="cloud-action-btn" id="cloudSignUpBtn" type="button">Создать аккаунт</button>
-        </div>
+        <div class="cloud-auth-copy"><strong>Вход через Telegram</strong><br>Нажми кнопку, подтверди авторизацию в Telegram и вернись сюда. Отдельная регистрация и пароль не нужны.</div>
+        <button class="telegram-login-btn" id="cloudTelegramSignInBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Продолжить через Telegram</button>
       </div>
       <div class="cloud-actions cloud-only-auth" id="cloudAccountActions" hidden>
         <button class="cloud-action-btn primary" id="cloudSyncBtn" type="button">Синхронизировать</button>
         <button class="cloud-action-btn" id="cloudSignOutBtn" type="button">Выйти</button>
       </div>
-      <div class="cloud-small-note">Аудиофайлы загружаются в приватное хранилище аккаунта. Максимальный размер одного файла на бесплатном плане Supabase — 50 МБ. Не используй чужие пароли и не публикуй секретные ключи.</div>
+      <div class="cloud-small-note">Аудиофайлы загружаются в приватное облако твоего аккаунта. Максимальный размер одного файла на бесплатном плане Supabase — 50 МБ. Telegram Client Secret хранится только в настройках Supabase.</div>
     </div>
   </dialog>
 
@@ -758,8 +783,7 @@
     let cloudLastSyncedAt = null;
     let telegramDisplayName = 'Моя медиатека';
 
-    // Telegram Mini App integration. initDataUnsafe is used for display only;
-    // any future account/server authorization must validate raw initData on the backend.
+    // Telegram Mini App integration. Display profile data is cosmetic only; cloud identity is authenticated via Telegram OIDC through Supabase.
     const telegramApp = window.Telegram?.WebApp || null;
 
     function updateTelegramBackButton() {
@@ -1968,6 +1992,21 @@
       $('#cloudStatusDot').classList.toggle('online', !!online);
     }
 
+    function cloudUserLabel(user = cloudUser) {
+      if (!user) return telegramDisplayName || 'Моя медиатека';
+      const meta = user.user_metadata || {};
+      const fullName = [meta.given_name, meta.family_name].filter(Boolean).join(' ').trim();
+      const username = meta.preferred_username || meta.username;
+      return meta.name || fullName || (username ? `@${username}` : '') || user.email || 'Пользователь Telegram';
+    }
+
+    function setLoginGateStatus(message, isError = false) {
+      const status = $('#loginGateStatus');
+      if (!status) return;
+      status.textContent = message;
+      status.classList.toggle('error', !!isError);
+    }
+
     function updateCloudUI() {
       const signedIn = !!cloudUser;
       $('#cloudSetupNote').hidden = cloudConfigured;
@@ -1975,17 +2014,22 @@
       $('#cloudAccountActions').hidden = !signedIn;
       $('#cloudAccountButton').classList.toggle('cloud-connected', signedIn);
       $('#cloudTopButton').style.color = signedIn ? 'var(--red)' : '';
-      $('#profileName').textContent = signedIn ? (cloudUser.email || telegramDisplayName || 'Мой аккаунт') : telegramDisplayName;
-      $('#profileSub').textContent = signedIn ? 'Облачная медиатека подключена' : (cloudConfigured ? 'Войти для синхронизации' : 'Облако не настроено');
-      const initial = (signedIn ? (cloudUser.email || 'M') : (telegramDisplayName || 'M')).trim().charAt(0).toUpperCase();
+      const accountLabel = cloudUserLabel();
+      $('#profileName').textContent = accountLabel;
+      $('#profileSub').textContent = signedIn ? 'Telegram подключён · облако активно' : (cloudConfigured ? 'Войти через Telegram' : 'Облако не настроено');
+      const initial = accountLabel.trim().charAt(0).toUpperCase() || 'L';
       $('.avatar').textContent = initial;
+      $('#loginGate').hidden = !cloudConfigured || signedIn;
       if (!cloudConfigured) {
-        cloudSetStatus('Облако не настроено', 'Добавь URL проекта и публичный ключ Supabase в supabase-config.js, затем опубликуй файл вместе с index.html.', false);
+        cloudSetStatus('Облако не настроено', 'Добавь Project URL и публичный Publishable key в supabase-config.js. Для входа также нужно включить Telegram OIDC в Supabase.', false);
+        setLoginGateStatus('Сначала нужно подключить Supabase и Telegram Login.', true);
       } else if (signedIn) {
         const synced = cloudLastSyncedAt ? `Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleString()}.` : 'Аккаунт авторизован.';
-        cloudSetStatus('Аккаунт подключён', `${cloudUser.email || 'Пользователь'}\n${synced} Треки, обложки, избранное и тексты синхронизируются.`, true);
+        cloudSetStatus('Аккаунт Telegram подключён', `${accountLabel}\n${synced} Треки, обложки, избранное и тексты синхронизируются.`, true);
+        setLoginGateStatus('Вход выполнен. Добро пожаловать в LUNOWAWE.');
       } else {
-        cloudSetStatus('Готово к входу', 'Создай аккаунт или войди с тем же email на другом устройстве.', false);
+        cloudSetStatus('Вход через Telegram', 'Подтверди вход в Telegram. После подтверждения ты автоматически вернёшься в LUNOWAWE.', false);
+        setLoginGateStatus('После подтверждения в Telegram ты автоматически вернёшься в приложение.');
       }
     }
 
@@ -1998,65 +2042,44 @@
     }
 
     function cloudBusy(busy) {
-      for (const id of ['cloudSignInBtn', 'cloudSignUpBtn', 'cloudSyncBtn', 'cloudSignOutBtn']) {
+      for (const id of ['loginTelegramBtn', 'cloudTelegramSignInBtn', 'cloudSyncBtn', 'cloudSignOutBtn']) {
         const button = $('#' + id);
         if (button) button.disabled = !!busy;
       }
     }
 
-    function getCloudCredentials() {
-      const email = $('#cloudEmail').value.trim().toLowerCase();
-      const password = $('#cloudPassword').value;
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Введи корректный адрес электронной почты.');
-      if (password.length < 8) throw new Error('Пароль должен содержать не менее 8 символов.');
-      return { email, password };
-    }
-
-    async function cloudSignUp() {
-      if (!cloudClient) { toast('Сначала настрой Supabase в supabase-config.js'); return; }
-      let credentials;
-      try { credentials = getCloudCredentials(); } catch (error) { toast(error.message); return; }
+    async function cloudSignInTelegram() {
+      if (!cloudClient) {
+        const message = 'Supabase не подключён. Проверь URL и Publishable key в supabase-config.js.';
+        setLoginGateStatus(message, true);
+        cloudSetStatus('Supabase не подключён', message, false);
+        toast(message);
+        return;
+      }
       cloudBusy(true);
-      cloudSetStatus('Создаём аккаунт…', 'Подключаем безопасное облачное хранилище.', false);
+      setLoginGateStatus('Открываем подтверждение Telegram…');
+      cloudSetStatus('Переходим в Telegram…', 'Подтверди вход. После авторизации Telegram вернёт тебя в LUNOWAWE.', false);
       try {
-        const { data, error } = await cloudClient.auth.signUp(credentials);
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const { data, error } = await cloudClient.auth.signInWithOAuth({
+          provider: 'custom:telegram',
+          options: {
+            redirectTo,
+            scopes: 'openid profile',
+            skipBrowserRedirect: true
+          }
+        });
         if (error) throw error;
-        if (data.session) {
-          cloudSession = data.session;
-          cloudUser = data.user;
-          updateCloudUI();
-          await uploadLibraryToCloud();
-          await pullCloudLibrary();
-          toast('Аккаунт создан. Медиатека этого устройства загружена в облако.');
-        } else {
-          cloudSetStatus('Проверь почту', 'Supabase отправил письмо для подтверждения регистрации. Подтверди адрес, затем войди в аккаунт.', false);
-          toast('Письмо для подтверждения отправлено');
-        }
+        if (!data?.url) throw new Error('Supabase не вернул ссылку авторизации. Проверь, что провайдер custom:telegram создан и включён.');
+        window.location.assign(data.url);
       } catch (error) {
-        cloudSetStatus('Не удалось создать аккаунт', error.message || 'Проверь настройки Supabase.', false);
-        toast(error.message || 'Ошибка регистрации');
-      } finally { cloudBusy(false); }
-    }
-
-    async function cloudSignIn() {
-      if (!cloudClient) { toast('Сначала настрой Supabase в supabase-config.js'); return; }
-      let credentials;
-      try { credentials = getCloudCredentials(); } catch (error) { toast(error.message); return; }
-      cloudBusy(true);
-      cloudSetStatus('Входим в аккаунт…', 'Загружаем твою облачную медиатеку.', false);
-      try {
-        const { data, error } = await cloudClient.auth.signInWithPassword(credentials);
-        if (error) throw error;
-        cloudSession = data.session;
-        cloudUser = data.user;
-        updateCloudUI();
-        await pullCloudLibrary();
-        await uploadLibraryToCloud();
-        toast('Вход выполнен. Медиатека синхронизирована.');
-      } catch (error) {
-        cloudSetStatus('Не удалось войти', error.message || 'Проверь email и пароль.', false);
-        toast(error.message || 'Ошибка входа');
-      } finally { cloudBusy(false); }
+        console.error('Telegram OAuth error:', error);
+        const message = error.message || 'Не удалось начать вход через Telegram.';
+        setLoginGateStatus(message, true);
+        cloudSetStatus('Не удалось открыть Telegram Login', message, false);
+        toast(message);
+        cloudBusy(false);
+      }
     }
 
     async function cloudSignOut() {
@@ -2198,13 +2221,22 @@
       cloudConfigured = !!(config.url && config.anonKey && !String(config.url).includes('YOUR_PROJECT') && !String(config.anonKey).includes('PASTE_') && window.supabase?.createClient);
       if (!cloudConfigured) { updateCloudUI(); return; }
       try {
-        cloudClient = window.supabase.createClient(config.url, config.anonKey);
+        cloudClient = window.supabase.createClient(config.url, config.anonKey, {
+          auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+        });
+        const callbackError = new URLSearchParams(window.location.search).get('error_description') || new URLSearchParams(window.location.hash.slice(1)).get('error_description');
+        if (callbackError) setLoginGateStatus(`Telegram не завершил вход: ${callbackError}`, true);
         const { data, error } = await cloudClient.auth.getSession();
         if (error) throw error;
         cloudSession = data.session;
         cloudUser = data.session?.user || null;
         updateCloudUI();
-        if (cloudUser) await pullCloudLibrary();
+        if (cloudUser) {
+          await pullCloudLibrary();
+          // Upload any device-only tracks after the first Telegram sign-in.
+          // The cloud rows are merged first, so existing cloud records are not overwritten by an empty local cache.
+          await uploadLibraryToCloud();
+        }
         cloudClient.auth.onAuthStateChange((_event, session) => {
           cloudSession = session;
           cloudUser = session?.user || null;
@@ -2223,8 +2255,8 @@
     $('#closeCloudDialog').addEventListener('click', () => $('#cloudDialog').close());
     $('#cloudDialog').addEventListener('close', updateTelegramBackButton);
     $('#cloudDialog').addEventListener('click', event => { if (event.target === $('#cloudDialog')) $('#cloudDialog').close(); });
-    $('#cloudSignUpBtn').addEventListener('click', cloudSignUp);
-    $('#cloudSignInBtn').addEventListener('click', cloudSignIn);
+    $('#loginTelegramBtn').addEventListener('click', cloudSignInTelegram);
+    $('#cloudTelegramSignInBtn').addEventListener('click', cloudSignInTelegram);
     $('#cloudSyncBtn').addEventListener('click', async () => {
       cloudBusy(true);
       try { await pullCloudLibrary(); await uploadLibraryToCloud(); toast('Облачная медиатека обновлена'); }
