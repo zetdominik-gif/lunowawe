@@ -1,18 +1,13 @@
 {
-  "name": "LUNOWAWE — Your Music. Your Space.",
+  "name": "LUNOWAWE",
   "short_name": "LUNOWAWE",
-  "description": "Твоя музыка. Твоё пространство.",
-  "start_url": "/lunowawe/",
-  "scope": "/lunowawe/",
+  "description": "Your music. Your space.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#08090b",
-  "theme_color": "#100d20",
+  "background_color": "#07070d",
+  "theme_color": "#07070d",
   "icons": [
-    {
-      "src": "assets/lunowawe-icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src": "assets/lunowawe-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
   ]
 }

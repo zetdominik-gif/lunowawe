@@ -451,6 +451,47 @@
     }
     @media (prefers-reduced-motion: reduce) { .full-player.open { animation:none; } }
 
+
+    /* LUNOWAWE DISCOVERY + SYNC IMPROVEMENTS */
+    .discovery-section { margin: 0 0 34px; }
+    .discovery-tools { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 18px; }
+    .discovery-filter { border:1px solid #30313a; border-radius:999px; background:#15161b; color:#aeb0ba; padding:9px 14px; font-size:11px; font-weight:650; }
+    .discovery-filter.active { color:#fff; border-color:#6b4ba8; background:linear-gradient(120deg,#39275c,#1f3658); }
+    .discovery-status { color:#8f919d; font-size:12px; min-height:20px; margin:0 0 12px; }
+    .discovery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+    .catalog-card { min-width:0; border:1px solid #292a31; background:linear-gradient(145deg,#17181e,#101115); border-radius:16px; padding:11px; display:grid; grid-template-columns:62px minmax(0,1fr); gap:10px; align-items:center; }
+    .catalog-cover { width:62px; height:62px; object-fit:cover; border-radius:10px; background:#282931; }
+    .catalog-cover-fallback { width:62px; height:62px; border-radius:10px; display:grid; place-items:center; color:#c7c4e7; background:radial-gradient(circle at 30% 20%,#443a71,#151722 72%); font-size:13px; font-weight:800; }
+    .catalog-info { min-width:0; }
+    .catalog-title { font-size:12px; font-weight:750; color:#f1f0f5; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .catalog-artist { color:#8e909b; font-size:10px; margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .catalog-source { color:#9d8bd4; font-size:9px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; margin-top:5px; }
+    .catalog-actions { grid-column:1/-1; display:flex; gap:7px; }
+    .catalog-action { flex:1; min-height:34px; border:1px solid #343540; border-radius:9px; background:#202127; color:#e7e6ed; font-size:10px; font-weight:700; }
+    .catalog-action.primary { border-color:#7055a7; background:linear-gradient(120deg,#47316f,#243b63); }
+    .catalog-action:disabled { opacity:.5; cursor:wait; }
+    .catalog-license { grid-column:1/-1; font-size:9px; color:#777a86; margin-top:-3px; }
+    .catalog-external-links { display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; }
+    .catalog-external-links a { color:#a99add; font-size:11px; text-decoration:none; border-bottom:1px solid #53466f; padding-bottom:2px; }
+    .track-remove-btn { position:absolute; z-index:5; left:8px; top:8px; width:27px; height:27px; border-radius:50%; border:1px solid #ffffff25; background:#090a0edb; color:#fff; font-size:17px; line-height:1; display:grid; place-items:center; opacity:0; transition:.18s; }
+    .album-card:hover .track-remove-btn,.track-remove-btn:focus-visible { opacity:1; }
+    .track-share-btn { position:absolute;z-index:5;left:42px;top:8px;width:27px;height:27px;border-radius:50%;border:1px solid #ffffff25;background:#090a0edb;color:#d8d1ff;display:grid;place-items:center;opacity:0;transition:.18s; }
+    .track-share-btn svg { width:13px;height:13px; }
+    .album-card:hover .track-share-btn,.track-share-btn:focus-visible { opacity:1; }
+    .full-track-actions { display:flex; align-items:center; gap:8px; flex:none; }
+    .full-share { width:40px; height:40px; border-radius:50%; border:1px solid #ffffff18; background:#ffffff08; color:#aeb0ba; display:grid; place-items:center; }
+    .full-share:hover { color:#fff; background:#ffffff14; }
+    .full-share svg { width:19px; height:19px; }
+    @media (max-width:760px) {
+      .discovery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+      .catalog-card { grid-template-columns:48px minmax(0,1fr); padding:9px; gap:8px; }
+      .catalog-cover,.catalog-cover-fallback { width:48px; height:48px; }
+      .catalog-actions { gap:5px; }
+      .catalog-action { min-height:32px; font-size:9px; }
+      .track-remove-btn { opacity:1; width:24px; height:24px; font-size:15px; }
+      .track-share-btn { opacity:1;width:24px;height:24px;left:38px; }
+    }
+
     /* TELEGRAM MINI APP: responsive viewport, Telegram safe areas and compact player */
     html, body { min-height:100%; min-height:100dvh; }
     body.telegram-mode {
@@ -554,6 +595,197 @@
       body.telegram-mode .app { padding-bottom:calc(var(--player-h) + var(--tg-content-safe-area-inset-bottom, 0px)); }
     }
 
+  
+
+    /* LUNOWAWE TELEGRAM MINI APP REDESIGN — midnight / lunar violet */
+    :root {
+      --bg:#07070d; --panel:#11111a; --white:#151522; --ink:#f3efff;
+      --muted:#9891ad; --line:rgba(207,190,255,.13); --red:#b59aff;
+      --red-dark:#9472e6; --shadow:0 20px 60px rgba(0,0,0,.42);
+      --sidebar:218px; --player-h:76px;
+    }
+    html,body { background:#07070d; color:#f3efff; }
+    body { background:radial-gradient(ellipse at 86% 0%,rgba(75,49,135,.19),transparent 36%),#07070d; }
+    body.telegram-mode { background:radial-gradient(ellipse at 88% 0%,rgba(75,49,135,.17),transparent 37%),#07070d; }
+    .sidebar { background:rgba(9,8,17,.94); border-right-color:rgba(202,180,255,.12); }
+    .brand { margin-bottom:38px; }
+    .brand-mark { width:42px;height:42px;border-radius:13px;background:#0b0a14;box-shadow:0 0 26px rgba(144,105,255,.2); }
+    .brand-name { color:#eee8ff; letter-spacing:.13em; }
+    .nav-label { color:#68617b; }
+    .nav-btn { color:#9b94af; border-radius:12px; }
+    .nav-btn.active { color:#f2eaff; background:linear-gradient(100deg,rgba(143,102,226,.25),rgba(99,79,156,.1)); box-shadow:inset 3px 0 #b89dff; }
+    .nav-btn:hover { background:#1b1729;color:#fff; }
+    .profile { border-color:var(--line); }
+    .search { width:min(440px,54vw); height:44px; border-radius:999px; background:#14121e; border-color:#2a243b; }
+    .search:focus-within { background:#171423;border-color:#8e72ce;box-shadow:0 0 0 3px rgba(156,121,226,.12); }
+    .search input { color:#f4efff; font-size:13px; }
+    .search input::placeholder { color:#807a93; }
+    .icon-button { color:#a89fc0; }
+    .icon-button:hover { background:#201b2d;color:white; }
+    .hero { min-height:250px; grid-template-columns:1.15fr .85fr; border:1px solid #3b3155; border-radius:20px; background:linear-gradient(106deg,#0e0d18 0%,#171329 52%,#282044 100%); box-shadow:0 20px 55px #0008; }
+    .hero::before { width:370px;height:370px;right:2%;top:-22%;background:radial-gradient(circle at 35% 35%,#e0d8ff 0%,#9884cf 25%,#574280 48%,transparent 70%);opacity:.28;filter:blur(4px); }
+    .hero::after { width:300px;height:190px;right:10%;top:26%;border:1px solid #d6c6ff55;border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 0 22px #ffffff04,0 0 0 48px #ffffff03; }
+    .hero-copy { padding:30px 34px; }
+    .eyebrow { color:#bba9ee; letter-spacing:.16em; }
+    .hero h1 { color:#f6f1ff; font-weight:650; letter-spacing:-.055em; }
+    .hero p { color:#aaa1c2; }
+    .primary-btn { background:linear-gradient(120deg,#eee7ff,#c8b7ff); color:#171223; box-shadow:0 8px 26px rgba(144,113,218,.22); }
+    .primary-btn:hover { background:#fff; }
+    .hero-art { min-height:230px; }
+    .hero-disc { width:185px;height:185px;transform:rotate(-15deg);background:radial-gradient(circle at 34% 28%,#e9e4ff 0%,#b4a4e7 21%,#695a99 45%,#221b37 70%);box-shadow:0 14px 50px #0009,0 0 45px #a88aff30; }
+    .hero-disc::before { width:80px;height:80px;background:radial-gradient(circle at 35% 30%,#27213b,#0d0b16 68%); }
+    .hero-disc::after { width:7px;height:7px;background:#d9ceff;box-shadow:0 0 0 2px #6a5a9a; }
+    .hero-disc span { display:none; }
+    .section { margin-bottom:25px; }
+    .section-head { margin-bottom:13px; }
+    .section-title { color:#f0ebfb;font-size:19px;letter-spacing:-.035em;font-weight:690; }
+    .section-sub { color:#807992; }
+    .text-link { color:#b49aff; }
+    .mix-grid { display:flex; gap:11px; overflow-x:auto; padding:2px 1px 9px; scrollbar-width:none; }
+    .mix-grid::-webkit-scrollbar { display:none; }
+    .mix-card { min-width:154px; flex:0 0 154px; background:linear-gradient(145deg,#19152a,#100f18); border:1px solid #322949; border-radius:15px; padding:12px; gap:10px; }
+    .mix-card:hover { background:linear-gradient(145deg,#211b36,#14111f); border-color:#6f5b9c; }
+    .mix-art { width:44px;height:44px;border-radius:12px;color:#f0e9ff; background:linear-gradient(145deg,#514279,#1d1c32)!important; }
+    .mix-title { color:#f1edfa;font-size:12px; }
+    .mix-desc { color:#8a829e;font-size:10px; }
+    .mix-arrow { color:#afa0d5; }
+    .album-grid { gap:12px; }
+    .album-grid.track-list { display:flex;flex-direction:column;gap:7px; }
+    .library-track-row { display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;min-width:0;padding:7px 8px;border:1px solid transparent;border-radius:13px;background:rgba(18,16,29,.72);cursor:pointer;transition:background .16s,border-color .16s; }
+    .library-track-row:hover,.library-track-row:focus-visible { background:#1a1728;border-color:#3a3150;outline:none; }
+    .library-row-cover { width:48px;height:48px;border-radius:9px;overflow:hidden;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,#514274,#171625); }
+    .library-row-cover-img { width:100%;height:100%;object-fit:cover;display:block; }
+    .library-row-cover-fallback { color:#e7dcff;font-size:17px;font-weight:700; }
+    .library-row-play { position:absolute;inset:0;display:grid;place-items:center;background:#09071077;color:#fff;opacity:0;transition:opacity .15s; }
+    .library-row-play svg { width:19px;height:19px; }
+    .library-track-row:hover .library-row-play { opacity:1; }
+    .library-row-info { min-width:0; }
+    .library-row-title { color:#f1edfa;font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+    .library-row-artist { color:#9a92ad;font-size:10px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis; }
+    .library-row-source { color:#706987;font-size:8px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px; }
+    .library-row-actions { display:flex;align-items:center;gap:2px; }
+    .row-action { width:30px;height:32px;display:grid;place-items:center;border:0;border-radius:9px;background:transparent;color:#817a96; }
+    .row-action svg { width:16px;height:16px; }
+    .row-action:hover { background:#29223b;color:#e8ddff; }
+    .row-action.liked { color:#d5a5ff; }
+    .row-action.danger:hover { color:#ff829d; }
+    .empty-state { padding:28px 16px;border:1px dashed #3a3150;border-radius:15px;background:#100e19;color:#9088a2; }
+    .empty-state b { color:#eee8fa; }
+    .player { background:rgba(12,11,19,.96);border-top:1px solid #3a3151;backdrop-filter:blur(24px);box-shadow:0 -12px 40px #0007; }
+    .now-cover { background:linear-gradient(145deg,#6a548d,#171523);border-radius:9px; }
+    .now-title { color:#f2edfc; }
+    .now-artist { color:#8d85a0; }
+    .like-btn { color:#a79cbd; }
+    .ctrl { color:#b7adc9; }
+    .ctrl.play { background:#e9e1ff;color:#171326; }
+    .ctrl.play:hover { background:#c9b5ff;color:#171326; }
+    input[type=range] { background:linear-gradient(90deg,#ac8cff 0 var(--range-fill,0%),#363047 var(--range-fill,0%) 100%); }
+    input[type=range]::-webkit-slider-thumb { background:#e9deff;box-shadow:0 0 0 3px #ad91ff26; }
+    input[type=range]::-moz-range-thumb { background:#e9deff; }
+    .mobile-nav { background:rgba(12,11,19,.97);border-top:1px solid #302842;backdrop-filter:blur(20px); }
+    .mobile-nav button { color:#837b94; }
+    .mobile-nav button.active { color:#d9c8ff; }
+    .mobile-nav button.active::before { content:"";position:absolute;top:0;width:24px;height:2px;border-radius:2px;background:#b89aff; }
+    .external-stage { background:#11101a;border-color:#342a4a; }
+    .external-title { color:#f3edff; }
+    .embed-mount { background:#08070d; }
+    .add-dialog { background:#151321;color:#f3efff;border-color:#3a3150; }
+    .dialog-close { background:#28223a;color:#c9bedf; }
+    .url-input { background:#0d0b16;border-color:#3b3150;color:#f3efff; }
+    .url-input:focus { border-color:#9c80df;box-shadow:0 0 0 3px #a78bfa20; }
+    .dialog-submit { background:linear-gradient(120deg,#a88aea,#7d63bb);color:#110e19; }
+    .dialog-divider::before,.dialog-divider::after { background:#3a3150; }
+    .file-choice { background:#211c30;border-color:#3b3150;color:#eee8fa; }
+    .source-hint { background:#28223a;color:#c2b5dc; }
+    .catalog-card { background:linear-gradient(145deg,#191626,#100f18);border-color:#342a4a; }
+    .catalog-action { background:#211c30;border-color:#3b3150;color:#eee8fa; }
+    .catalog-action.primary { background:linear-gradient(120deg,#49376e,#2c3158);border-color:#7963aa;color:#fff; }
+    .catalog-external-links a { color:#c2adff;border-color:#59477b; }
+    .track-remove-btn,.track-share-btn { opacity:1; }
+    .track-remove-btn { background:#090710df; }
+    .track-share-btn { background:#090710df; }
+    .login-gate { background:radial-gradient(ellipse at 50% 12%,#292044 0%,#110f1c 42%,#07070d 82%); }
+    .login-gate-card { border-color:#40345d;background:linear-gradient(155deg,#1b172aee,#0e0d17f8); }
+    .login-gate-title { color:#f1eaff; }
+    .login-gate-brand { color:#d7c7ff; }
+    .cloud-status-card { border-color:#342a4a;background:#100e19; }
+    .cloud-status-title { color:#f2edfc; }
+    .cloud-status-text { color:#a49bb7; }
+    body.telegram-mode .sidebar { display:none; }
+    body.telegram-mode main { margin:0;max-width:none;padding-top:calc(10px + var(--tg-content-safe-area-inset-top, env(safe-area-inset-top,0px)));padding-left:max(14px,var(--tg-content-safe-area-inset-left,0px));padding-right:max(14px,var(--tg-content-safe-area-inset-right,0px));padding-bottom:18px; }
+    body.telegram-mode .app { min-height:var(--tg-viewport-stable-height,100dvh);padding-bottom:calc(var(--player-h) + 60px + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))); }
+    body.telegram-mode .crumb { display:block;color:#a49ab9;font-size:11px; }
+    body.telegram-mode .crumb::before { content:"";display:inline-block;width:19px;height:19px;vertical-align:-5px;margin-right:8px;background:url('assets/lunowawe-mark.png') center/contain no-repeat; }
+    body.telegram-mode .crumb b { color:#f0eaff; }
+    body.telegram-mode .topbar { display:flex;align-items:center;gap:9px;margin-bottom:17px; }
+    body.telegram-mode .top-actions { flex:1;min-width:0;gap:5px; }
+    body.telegram-mode .search { width:auto;flex:1;min-width:0;height:41px;padding:0 11px; }
+    body.telegram-mode .search input { font-size:12px; }
+    body.telegram-mode .top-actions .icon-button { width:34px;height:34px; }
+    body.telegram-mode .hero { min-height:188px;grid-template-columns:minmax(0,1fr) 108px;margin-bottom:22px;border-radius:18px; }
+    body.telegram-mode .hero-copy { padding:22px 18px; }
+    body.telegram-mode .eyebrow { font-size:8px;margin-bottom:10px; }
+    body.telegram-mode .hero h1 { font-size:31px; }
+    body.telegram-mode .hero p { max-width:210px;font-size:10px;margin:9px 0 14px; }
+    body.telegram-mode .primary-btn { padding:10px 13px;font-size:10px; }
+    body.telegram-mode .hero-art { min-height:140px;margin-left:-20px; }
+    body.telegram-mode .hero-disc { width:116px;height:116px; }
+    body.telegram-mode .hero-disc::before { width:52px;height:52px; }
+    body.telegram-mode .hero-disc::after { width:5px;height:5px; }
+    body.telegram-mode .section { margin-bottom:22px; }
+    body.telegram-mode .section-title { font-size:17px; }
+    body.telegram-mode .section-head { margin-bottom:10px; }
+    body.telegram-mode .mix-grid { margin-right:-14px;padding-right:14px; }
+    body.telegram-mode .mix-card { min-width:145px;flex-basis:145px; }
+    body.telegram-mode .library-track-row { grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:6px 6px; }
+    body.telegram-mode .library-row-cover { width:44px;height:44px; }
+    body.telegram-mode .library-row-actions { gap:0; }
+    body.telegram-mode .row-action { width:27px;height:30px; }
+    body.telegram-mode .row-action svg { width:14px;height:14px; }
+    body.telegram-mode .player { bottom:var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px));height:var(--player-h);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr 10px;gap:0 9px;padding:6px 11px 7px; }
+    body.telegram-mode .now-cover { width:40px;height:40px; }
+    body.telegram-mode .now-title { max-width:min(43vw,180px);font-size:10px; }
+    body.telegram-mode .now-artist { font-size:9px; }
+    body.telegram-mode .like-btn { display:none; }
+    body.telegram-mode .controls { grid-column:2;grid-row:1; }
+    body.telegram-mode .control-row { gap:9px; }
+    body.telegram-mode .control-row .ctrl:nth-child(1),body.telegram-mode .control-row .ctrl:nth-child(5) { display:none; }
+    body.telegram-mode .ctrl.play { width:34px;height:34px; }
+    body.telegram-mode .ctrl svg { width:15px;height:15px; }
+    body.telegram-mode .progress-row { display:flex;grid-column:1/-1;grid-row:2;width:100%;max-width:none;gap:6px;font-size:8px; }
+    body.telegram-mode #progress { height:3px; }
+    body.telegram-mode .player-right { display:none; }
+    body.telegram-mode .mobile-nav { display:flex;position:fixed;z-index:8;left:0;right:0;bottom:calc(var(--player-h) + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));height:54px;justify-content:space-around;align-items:center;padding:0 8px;background:rgba(11,10,18,.98); }
+    body.telegram-mode .mobile-nav button { position:relative;min-width:62px;min-height:44px;flex-direction:column;justify-content:center;gap:3px;font-size:9px; }
+    body.telegram-mode .mobile-nav svg { width:17px;height:17px; }
+    body.telegram-mode .full-player { padding:calc(54px + var(--tg-content-safe-area-inset-top,0px)) 14px calc(18px + var(--tg-content-safe-area-inset-bottom,0px)); }
+    body.telegram-mode .full-player-card { max-height:calc(var(--tg-viewport-stable-height,100dvh) - 78px - var(--tg-content-safe-area-inset-top,0px)); }
+    body.telegram-mode .add-dialog { max-height:calc(var(--tg-viewport-stable-height,100dvh) - 30px);overflow-y:auto; }
+    body.telegram-mode .discovery-section { margin-bottom:16px; }
+    body.telegram-mode .discovery-tools { flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;scrollbar-width:none; }
+    body.telegram-mode .discovery-filter { flex:none;white-space:nowrap; }
+    body.telegram-mode .discovery-grid { grid-template-columns:1fr; }
+    body.telegram-mode .empty-state { margin:5px 0 16px; }
+    @media (max-width:380px) {
+      body.telegram-mode .hero { grid-template-columns:minmax(0,1fr) 83px; }
+      body.telegram-mode .hero-disc { width:94px;height:94px; }
+      body.telegram-mode .hero h1 { font-size:28px; }
+      body.telegram-mode .library-row-actions .row-action { width:24px; }
+      body.telegram-mode .library-row-source { display:none; }
+    }
+    @media (min-width:761px) {
+      body.telegram-mode .sidebar { display:flex; }
+      body.telegram-mode main { margin-left:var(--sidebar);padding:24px 28px; }
+      body.telegram-mode .app { padding-bottom:var(--player-h); }
+      body.telegram-mode .mobile-nav { display:none; }
+      body.telegram-mode .player { grid-template-columns:minmax(160px,1fr) minmax(240px,1.2fr) minmax(120px,.5fr);grid-template-rows:1fr; }
+      body.telegram-mode .progress-row { grid-column:auto;grid-row:auto; }
+      body.telegram-mode .player-right { display:flex; }
+      body.telegram-mode .hero { min-height:235px; }
+      body.telegram-mode .library-track-row { grid-template-columns:52px minmax(0,1fr) auto; }
+      body.telegram-mode .library-row-cover { width:52px;height:52px; }
+    }
+
   </style>
 </head>
 <body>
@@ -562,10 +794,10 @@
       <div class="login-gate-logo" aria-hidden="true"><img src="assets/lunowawe-mark.png" alt="" /></div>
       <div class="login-gate-brand">LUNOWAWE</div>
       <h1 class="login-gate-title">Твоя музыка.<br>Твоя Telegram-учётка.</h1>
-      <p class="login-gate-copy">Войди через Telegram, чтобы сохранить медиатеку в облаке и открывать её на любом устройстве.</p>
-      <button class="telegram-login-btn" id="loginTelegramBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Продолжить через Telegram</button>
-      <div class="login-gate-status" id="loginGateStatus">После подтверждения ты автоматически вернёшься в приложение.</div>
-      <div class="login-gate-foot">Без отдельного пароля. Авторизация защищена Telegram и Supabase.</div>
+      <p class="login-gate-copy">LUNOWAWE работает только внутри Telegram. Мы подключим твой Telegram-аккаунт и загрузим персональную медиатеку автоматически.</p>
+      <button class="telegram-login-btn" id="loginTelegramBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Продолжить в LUNOWAWE</button>
+      <div class="login-gate-status" id="loginGateStatus">Авторизация выполняется внутри Telegram — переходить в браузер не нужно.</div>
+      <div class="login-gate-foot">Без email, пароля и внешних страниц. Доступ только через Telegram Mini App.</div>
     </div>
   </section>
   <div class="app">
@@ -618,6 +850,32 @@
         <div class="embed-mount" id="embedMount"></div>
       </section>
 
+
+      <section class="section discovery-section" id="discoverySection" hidden>
+        <div class="section-head">
+          <div><h2 class="section-title">Музыка из каталогов</h2><p class="section-sub">Ищи в Audius, Jamendo, YouTube, SoundCloud, Spotify и Apple Music. Для VK и сервисов без открытого каталога есть переход к оригинальному поиску; доступность воспроизведения зависит от источника и прав автора.</p></div>
+        </div>
+        <div class="discovery-tools" id="discoveryFilters">
+          <button class="discovery-filter active" data-catalog-filter="all" type="button">Все источники</button>
+          <button class="discovery-filter" data-catalog-filter="jamendo" type="button">Jamendo · слушать</button>
+          <button class="discovery-filter" data-catalog-filter="audius" type="button">Audius · слушать</button>
+          <button class="discovery-filter" data-catalog-filter="youtube" type="button">YouTube</button>
+          <button class="discovery-filter" data-catalog-filter="soundcloud" type="button">SoundCloud</button>
+          <button class="discovery-filter" data-catalog-filter="spotify" type="button">Spotify</button>
+          <button class="discovery-filter" data-catalog-filter="apple" type="button">Apple Music</button>
+        </div>
+        <p class="discovery-status" id="discoveryStatus">Введи название трека или исполнителя в строку поиска выше.</p>
+        <div class="discovery-grid" id="discoveryResults"></div>
+        <div class="catalog-external-links">
+          <a id="youtubeCatalogLink" href="https://music.youtube.com/search" target="_blank" rel="noopener noreferrer">Искать в YouTube Music ↗</a>
+          <a id="spotifyCatalogLink" href="https://open.spotify.com/search/" target="_blank" rel="noopener noreferrer">Искать в Spotify ↗</a>
+          <a id="soundcloudCatalogLink" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать в SoundCloud ↗</a>
+          <a id="appleCatalogLink" href="https://music.apple.com/search" target="_blank" rel="noopener noreferrer">Искать в Apple Music ↗</a>
+          <a id="vkCatalogLink" href="https://vk.com/music" target="_blank" rel="noopener noreferrer">Открыть VK Музыку ↗</a>
+        </div>
+        <p class="section-sub" style="margin-top:12px">Полное воспроизведение доступно через официальные плееры и каталоги, где правообладатель разрешил потоковую передачу. Spotify, Apple Music и VK могут требовать подписку или вход.</p>
+      </section>
+
       <section class="section" id="recentSection">
         <div class="section-head"><div><h2 class="section-title" id="mainSectionTitle">Недавно добавленное</h2><p class="section-sub" id="mainSectionSub">Небольшая подборка для хорошего настроения</p></div><button class="text-link" id="viewAll">Вся медиатека ↗</button></div>
         <div class="album-grid" id="albumGrid">
@@ -641,7 +899,7 @@
     </main>
   </div>
 
-  <nav class="mobile-nav"><button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Слушать</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>Поиск</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h11M4 20h11"/></svg>Медиатека</button><button data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Любимые</button></nav>
+  <nav class="mobile-nav"><button class="active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Слушать</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>Поиск</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h11M4 20h11"/></svg>Медиатека</button><button data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Любимые</button></nav>
 
   <footer class="player">
     <div class="now-playing" id="nowPlayingOpen" title="Открыть полноэкранный плеер">
@@ -687,7 +945,7 @@
       <div class="dialog-top">
         <div>
           <div class="dialog-title">Облачная медиатека</div>
-          <div class="dialog-subtitle">Войди через Telegram — треки, обложки, избранное и тексты будут синхронизироваться на всех устройствах.</div>
+          <div class="dialog-subtitle">Твой Telegram-аккаунт подключает персональную медиатеку с треками, обложками, избранным и текстами.</div>
         </div>
         <button class="dialog-close" id="closeCloudDialog" type="button" aria-label="Закрыть">×</button>
       </div>
@@ -695,16 +953,16 @@
         <div class="cloud-status-title"><span class="cloud-status-dot" id="cloudStatusDot"></span><span id="cloudStatusTitle">Облако не настроено</span></div>
         <div class="cloud-status-text" id="cloudStatusText">Подключи Supabase, чтобы включить синхронизацию.</div>
       </div>
-      <div class="cloud-setup-note" id="cloudSetupNote">Сначала создай проект Supabase, выполни файл <b>supabase_setup.sql</b> и заполни <b>supabase-config.js</b>. Подробная инструкция находится в <b>CLOUD_SETUP.txt</b>.</div>
+      <div class="cloud-setup-note" id="cloudSetupNote">Для облака нужно заполнить <b>supabase-config.js</b> и развернуть серверную функцию <b>telegram-login</b>. См. <b>TELEGRAM_ONLY_SETUP.txt</b>.</div>
       <div class="cloud-form" id="cloudAuthForm">
-        <div class="cloud-auth-copy"><strong>Вход через Telegram</strong><br>Нажми кнопку, подтверди авторизацию в Telegram и вернись сюда. Отдельная регистрация и пароль не нужны.</div>
-        <button class="telegram-login-btn" id="cloudTelegramSignInBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Продолжить через Telegram</button>
+        <div class="cloud-auth-copy"><strong>Твой Telegram уже здесь</strong><br>Нажми кнопку, чтобы безопасно подтвердить Telegram initData и подключить облачный аккаунт без перехода на внешнюю страницу.</div>
+        <button class="telegram-login-btn" id="cloudTelegramSignInBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2.9 9.35c-1.3.52-1.29 1.26-.24 1.58l4.9 1.53 1.88 5.84c.23.64.12.9.79.9.52 0 .75-.24 1.04-.52l2.38-2.31 4.94 3.65c.91.5 1.57.24 1.8-.84L23.65 3.5C23.98 2.18 23.17 1.58 22 2ZM8.31 12.12 19.8 4.87c.57-.35 1.1-.16.67.22l-9.49 8.57-.37 3.97-2.3-5.51Z"/></svg>Подключить Telegram</button>
       </div>
       <div class="cloud-actions cloud-only-auth" id="cloudAccountActions" hidden>
         <button class="cloud-action-btn primary" id="cloudSyncBtn" type="button">Синхронизировать</button>
         <button class="cloud-action-btn" id="cloudSignOutBtn" type="button">Выйти</button>
       </div>
-      <div class="cloud-small-note">Аудиофайлы загружаются в приватное облако твоего аккаунта. Максимальный размер одного файла на бесплатном плане Supabase — 50 МБ. Telegram Client Secret хранится только в настройках Supabase.</div>
+      <div class="cloud-small-note">Аудиофайлы и обложки хранятся в приватном облаке твоего Telegram-аккаунта. Токен бота и служебные ключи хранятся только в секретах Supabase Edge Functions.</div>
     </div>
   </dialog>
 
@@ -714,7 +972,7 @@
       <div class="full-cover-art" id="fullCoverArt"><div class="full-cover-fallback" id="fullCoverFallback">muse</div><button class="full-cover-edit" id="fullCoverEdit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>Изменить обложку</button></div>
       <div class="full-player-info">
         <div class="full-source" id="fullSource">MUSE PLAYER</div>
-        <div class="full-title-row"><div><div class="full-track-title" id="fullTitle">Выбери свой трек</div><div class="full-track-artist" id="fullArtist">Твоя музыка ждёт</div></div><button class="full-like" id="fullLikeBtn" type="button" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div>
+        <div class="full-title-row"><div><div class="full-track-title" id="fullTitle">Выбери свой трек</div><div class="full-track-artist" id="fullArtist">Твоя музыка ждёт</div></div><div class="full-track-actions"><button class="full-share" id="shareTrackBtn" type="button" title="Отправить трек в Telegram" aria-label="Отправить трек в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button><button class="full-like" id="fullLikeBtn" type="button" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button></div></div>
         <div class="full-progress-row"><span id="fullCurrentTime">0:00</span><input id="fullProgress" type="range" min="0" max="100" value="0" aria-label="Позиция трека"/><span id="fullDuration">0:00</span></div>
         <div class="full-controls">
           <button class="ctrl" id="fullShuffleBtn" type="button" title="Перемешать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 14 4 4-4 4M2 3h2.5a5 5 0 0 1 4 2l7 10a5 5 0 0 0 4 2H22M18 2l4 4-4 4M2 21h2.5a5 5 0 0 0 4-2l1.5-2"/></svg></button>
@@ -783,12 +1041,28 @@
     let cloudUser = null;
     let cloudConfigured = false;
     let cloudPulling = false;
+    let cloudPullPromise = null;
     let cloudPushQueue = Promise.resolve();
+    let cloudPushInProgress = false;
+    let cloudRealtimeChannel = null;
+    let cloudRealtimeUserId = null;
+    let cloudRealtimePullTimer = null;
+    let cloudRealtimePullPending = false;
     let cloudLastSyncedAt = null;
+    let discoveryResults = [];
+    let discoveryFilter = 'all';
+    let discoveryRequestId = 0;
+    let pendingCloudDeletes = new Set();
+    let pendingCloudDeleteOwner = 'anonymous';
     let telegramDisplayName = 'Моя медиатека';
 
-    // Telegram Mini App integration. Display profile data is cosmetic only; cloud identity is authenticated via Telegram OIDC through Supabase.
+    // Telegram Mini App integration. Display profile data is cosmetic only; cloud identity is authenticated via Telegram Mini App through Supabase.
     const telegramApp = window.Telegram?.WebApp || null;
+    // Browser-local caches are namespaced per Telegram account. This ID is only a storage namespace;
+    // authentication and access control still rely exclusively on server-verified initData + Supabase RLS.
+    const telegramStorageUserId = String(telegramApp?.initDataUnsafe?.user?.id || 'anonymous');
+    const libraryDatabaseName = `lunowawe-library-v2-${telegramStorageUserId}`;
+    const externalTracksStorageKey = `lunowawe-external-tracks:${telegramStorageUserId}`;
 
     function updateTelegramBackButton() {
       if (!telegramApp?.BackButton) return;
@@ -861,6 +1135,34 @@
     }
 
     initializeTelegramApp();
+    // Put mood recommendations above the recently added list, matching the Mini App home layout.
+    const mainContent = document.querySelector('main');
+    if (mainContent && $('#mixSection') && $('#recentSection')) mainContent.insertBefore($('#mixSection'), $('#recentSection'));
+
+    function loadPendingCloudDeletesForTelegramUser() {
+      const telegramId = String(telegramApp?.initDataUnsafe?.user?.id || 'anonymous');
+      if (telegramId === pendingCloudDeleteOwner) return;
+      pendingCloudDeleteOwner = telegramId;
+      const key = `lunowawe-pending-cloud-deletes:${telegramId}`;
+      try {
+        let values = JSON.parse(localStorage.getItem(key) || '[]');
+        // Migrate one legacy queue on the first Telegram account only.
+        if ((!Array.isArray(values) || !values.length) && telegramId !== 'anonymous') {
+          const legacy = JSON.parse(localStorage.getItem('lunowawe-pending-cloud-deletes') || '[]');
+          if (Array.isArray(legacy) && legacy.length) values = legacy;
+          localStorage.removeItem('lunowawe-pending-cloud-deletes');
+        }
+        pendingCloudDeletes = new Set(Array.isArray(values) ? values.filter(v => typeof v === 'string') : []);
+      } catch (_) { pendingCloudDeletes = new Set(); }
+    }
+
+    function persistPendingCloudDeletes() {
+      try {
+        localStorage.setItem(`lunowawe-pending-cloud-deletes:${pendingCloudDeleteOwner}`, JSON.stringify([...pendingCloudDeletes]));
+      } catch (_) {}
+    }
+    loadPendingCloudDeletesForTelegramUser();
+
     const icons = {
       play: '<path d="m8 5 11 7-11 7z"/>',
       pause: '<path d="M7 5h3v14H7zM14 5h3v14h-3z"/>',
@@ -899,7 +1201,7 @@
           reject(new Error('Этот браузер не поддерживает локальное хранилище аудиофайлов.'));
           return;
         }
-        const request = indexedDB.open('muse-library', 1);
+        const request = indexedDB.open(libraryDatabaseName, 1);
         request.onupgradeneeded = () => {
           const db = request.result;
           if (!db.objectStoreNames.contains('tracks')) db.createObjectStore('tracks', { keyPath: 'id' });
@@ -924,6 +1226,65 @@
         transaction.onerror = () => reject(transaction.error || new Error('Не удалось записать медиатеку.'));
         transaction.onabort = () => reject(transaction.error || new Error('Сохранение медиатеки отменено.'));
       });
+    }
+
+    async function readLegacyLibraryRecords() {
+      if (!('indexedDB' in window)) return [];
+      const db = await new Promise((resolve, reject) => {
+        const request = indexedDB.open('muse-library');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error || new Error('Не удалось открыть старую медиатеку.'));
+        request.onblocked = () => reject(new Error('Закрой старые вкладки LUNOWAWE и повтори запуск.'));
+      });
+      try {
+        if (!db.objectStoreNames.contains('tracks')) return [];
+        const tx = db.transaction('tracks', 'readonly');
+        const done = transactionFinished(tx);
+        const rows = await idbRequest(tx.objectStore('tracks').getAll());
+        await done;
+        return Array.isArray(rows) ? rows : [];
+      } finally { db.close(); }
+    }
+
+    async function migrateLegacyLocalLibraryOnce() {
+      // The old release used one shared IndexedDB name. Ask before assigning that cache to
+      // the currently opened Telegram account, so another person on the same device cannot
+      // inherit someone else's local tracks by accident.
+      const marker = 'lunowawe-legacy-local-library-migrated-v2';
+      try { if (localStorage.getItem(marker)) return; } catch (_) { return; }
+      const currentRows = await readLibraryRecords();
+      if (currentRows.length) {
+        try { localStorage.setItem(marker, '1'); } catch (_) {}
+        return;
+      }
+      const legacyRows = await readLegacyLibraryRecords();
+      let approved = true;
+      if (legacyRows.length) {
+        const question = `На этом устройстве найдена старая локальная медиатека (${legacyRows.length} записей). Перенести её в Telegram-аккаунт ${telegramDisplayName}? Если это не твой аккаунт на этом устройстве, выбери «Отмена».`;
+        approved = await new Promise(resolve => {
+          if (telegramApp?.showConfirm) telegramApp.showConfirm(question, resolve);
+          else resolve(window.confirm(question));
+        });
+      }
+      if (approved && legacyRows.length) {
+        const db = await openLibraryDB();
+        const tx = db.transaction('tracks', 'readwrite');
+        const store = tx.objectStore('tracks');
+        legacyRows.forEach(row => { if (row && row.id) store.put(row); });
+        await transactionFinished(tx);
+      }
+      try {
+        if (approved && !localStorage.getItem('lunowawe-external-legacy-migrated-v2')) {
+          const legacyExternal = localStorage.getItem('muse-external-tracks');
+          if (legacyExternal && !localStorage.getItem(externalTracksStorageKey)) {
+            localStorage.setItem(externalTracksStorageKey, legacyExternal);
+          }
+          localStorage.removeItem('muse-external-tracks');
+          localStorage.setItem('lunowawe-external-legacy-migrated-v2', '1');
+        }
+        localStorage.setItem(marker, approved ? '1' : 'declined');
+      } catch (_) {}
+      if (!approved && legacyRows.length) toast('Старую локальную копию оставили отдельно; в этот Telegram-аккаунт она не переносилась.');
     }
 
     function toStorageRecord(track, order) {
@@ -952,8 +1313,23 @@
         spotifyUri: track.spotifyUri || '',
         appleKind: track.appleKind || '',
         appleEmbedUrl: track.appleEmbedUrl || '',
+        jamendoId: track.jamendoId || '',
+        jamendoShareUrl: track.jamendoShareUrl || '',
+        audiusTrackId: track.audiusTrackId || '',
+        audiusShareUrl: track.audiusShareUrl || track.shareUrl || '',
+        shareUrl: track.shareUrl || track.jamendoShareUrl || track.audiusShareUrl || '',
+        licenseUrl: track.licenseUrl || '',
+        downloadAllowed: !!track.downloadAllowed,
+        duration: Number(track.duration) || 0,
         liked: !!track.liked,
-        color: track.color || 1
+        color: track.color || 1,
+        cloudUpdatedAt: track.cloudUpdatedAt || '',
+        localUpdatedAt: track.localUpdatedAt || '',
+        cloudDirty: !!track.cloudDirty,
+        cloudAudioDirty: !!track.cloudAudioDirty,
+        cloudCoverDirty: !!track.cloudCoverDirty,
+        cloudSynced: !!track.cloudSynced,
+        cloudPlaceholder: !!track.cloudPlaceholder
       };
     }
 
@@ -976,28 +1352,64 @@
       await transactionFinished(tx);
     }
 
+    function trackSyncSignature(record) {
+      const normalized = {
+        ...record,
+        cloudUpdatedAt:'', localUpdatedAt:'', cloudDirty:false,
+        cloudAudioDirty:false, cloudCoverDirty:false, cloudSynced:false,
+        cloudPlaceholder:false, cloudAudioPath:'', cloudCoverPath:''
+      };
+      // Signed URLs change on every pull; they are transport credentials, not track edits.
+      if (record.cloudCoverPath && normalized.cover && /^https?:/i.test(normalized.cover)) normalized.cover = '[cloud-cover]';
+      const blob = normalized.fileBlob;
+      normalized.fileBlob = blob ? {
+        name: blob.name || '', size: Number(blob.size) || 0,
+        type: blob.type || '', lastModified: Number(blob.lastModified) || 0
+      } : null;
+      return JSON.stringify(normalized);
+    }
+
     function saveExternalTracks(options = {}) {
-      // IndexedDB remains the offline cache. If the user is signed in, the same library is also pushed to the cloud.
+      // IndexedDB is the offline cache. Compare per-track snapshots so editing one item
+      // does not overwrite unrelated changes made from another device.
       try {
         const external = tracks.filter(t => t.type !== 'local').map(t => toStorageRecord(t, 0));
-        localStorage.setItem('muse-external-tracks', JSON.stringify(external));
-      } catch (_) {
-        // IndexedDB remains the primary local store; this compatibility cache is optional.
-      }
-      persistQueue = persistQueue.catch(() => {}).then(writeLibraryRecords);
-      return persistQueue.then(async () => {
-        if (!options.skipCloud && cloudUser && cloudClient && !cloudPulling) {
-          await queueCloudPush();
+        localStorage.setItem(externalTracksStorageKey, JSON.stringify(external));
+      } catch (_) {}
+
+      persistQueue = persistQueue.catch(() => {}).then(async () => {
+        if (!options.skipCloud) {
+          let previousRows = [];
+          try { previousRows = await readLibraryRecords(); } catch (_) {}
+          const previousById = new Map(previousRows.map(row => [row.id, row]));
+          const changedAt = new Date().toISOString();
+          for (let index = 0; index < tracks.length; index++) {
+            const track = tracks[index];
+            if (!track.id) track.id = makeTrackId();
+            const currentRecord = toStorageRecord(track, index);
+            const previousRecord = previousById.get(track.id);
+            const changed = !previousRecord || trackSyncSignature(currentRecord) !== trackSyncSignature(previousRecord);
+            if (changed) {
+              track.localUpdatedAt = changedAt;
+              track.cloudDirty = true;
+              if (track.type === 'local' && track.fileBlob) track.cloudAudioDirty = true;
+              if (track.cover && track.cover.startsWith('data:')) track.cloudCoverDirty = true;
+            }
+          }
         }
+        await writeLibraryRecords();
+        if (!options.skipCloud && cloudUser && cloudClient && !cloudPulling) await queueCloudPush();
       }).catch(error => {
         console.error('muse storage error:', error);
         toast(error.message || 'Не удалось сохранить медиатеку.');
       });
+      return persistQueue;
     }
 
     async function initializeLibrary() {
       let rows = [];
       try {
+        await migrateLegacyLocalLibraryOnce();
         rows = await readLibraryRecords();
       } catch (error) {
         console.warn('IndexedDB unavailable:', error);
@@ -1005,9 +1417,9 @@
 
       if (!rows.length) {
         try {
-          const legacy = JSON.parse(localStorage.getItem('muse-external-tracks') || '[]');
+          const legacy = JSON.parse(localStorage.getItem(externalTracksStorageKey) || '[]');
           if (Array.isArray(legacy)) {
-            rows = legacy.filter(t => t && ['youtube', 'soundcloud', 'spotify', 'apple', 'vk'].includes(t.type) && typeof t.url === 'string');
+            rows = legacy.filter(t => t && ['youtube', 'soundcloud', 'spotify', 'apple', 'vk', 'jamendo', 'audius'].includes(t.type) && typeof t.url === 'string');
           }
         } catch (_) {}
       }
@@ -1208,54 +1620,78 @@
 
     function renderLibrary(filter = '') {
       const grid = $('#albumGrid');
-      const query = filter.toLowerCase().trim();
+      const query = String(filter || '').toLowerCase().trim();
+      const listMode = ['home', 'library', 'favorites'].includes(currentView);
+      grid.classList.toggle('track-list', listMode);
+      document.body.dataset.view = currentView;
+
       if (currentView === 'favorites') {
         $('#mainSectionTitle').textContent = 'Любимые треки';
-        $('#mainSectionSub').textContent = 'Всё, что хочется переслушивать';
+        $('#mainSectionSub').textContent = `${tracks.filter(track => track.liked).length} в избранном`;
+        $('#viewAll').textContent = 'Вся медиатека ↗';
       } else if (currentView === 'library') {
-        $('#mainSectionTitle').textContent = 'Твоя медиатека';
-        $('#mainSectionSub').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}${cloudUser ? ' · облако подключено' : ' на этом устройстве'}`;
+        $('#mainSectionTitle').textContent = 'Моя медиатека';
+        $('#mainSectionSub').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}${cloudUser ? ' · синхронизировано' : ' · на устройстве'}`;
+        $('#viewAll').textContent = 'Обновить';
       } else if (currentView === 'search') {
         $('#mainSectionTitle').textContent = 'Результаты поиска';
         $('#mainSectionSub').textContent = query ? `По запросу «${filter}»` : 'Начни вводить название или исполнителя';
       } else {
-        $('#mainSectionTitle').textContent = tracks.length ? 'Твоя медиатека' : 'Недавно добавленное';
-        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} · ${cloudUser ? 'синхронизировано с облаком' : 'сохранено на этом устройстве'}` : 'Небольшая подборка для хорошего настроения';
+        $('#mainSectionTitle').textContent = 'Недавно добавленное';
+        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} в твоей коллекции` : 'Твоя музыкальная история начнётся здесь';
       }
-      if (!tracks.length && !query && currentView !== 'favorites' && currentView !== 'library') {
-        grid.innerHTML = `
-          <div class="album-card" data-demo="0"><div class="cover cover-1"><div class="orb"></div><div class="cover-label">after<br>hours</div><div class="cover-mini">volume 01</div></div><div class="album-name">After Hours</div><div class="album-artist">The Weeknd · Альбом</div></div>
-          <div class="album-card" data-demo="1"><div class="cover cover-2"><div class="orb"></div><div class="cover-label">soft<br>focus</div><div class="cover-mini">a little collection</div></div><div class="album-name">Soft Focus</div><div class="album-artist">Разные исполнители · Микс</div></div>
-          <div class="album-card" data-demo="2"><div class="cover cover-3"><div class="orb"></div><div class="cover-label">blue<br>room</div><div class="cover-mini">side a</div></div><div class="album-name">Blue Room</div><div class="album-artist">Ambient Works · Альбом</div></div>
-          <div class="album-card" data-demo="3"><div class="cover cover-4"><div class="orb"></div><div class="cover-label">golden<br>hour</div><div class="cover-mini">sunset tapes</div></div><div class="album-name">Golden Hour</div><div class="album-artist">Summer Archive · Плейлист</div></div>
-          <div class="album-card" data-demo="4"><div class="cover cover-5"><div class="orb"></div><div class="cover-label">slow<br>motion</div><div class="cover-mini">№ 05</div></div><div class="album-name">Slow Motion</div><div class="album-artist">Night Drive · Микс</div></div>`;
-        $('#emptyState').style.display = 'none';
-        $('#mixSection').style.display = '';
-        return;
+
+      let visible = tracks.map((track, index) => ({ ...track, index }));
+      if (currentView === 'favorites') visible = visible.filter(track => track.liked);
+      if (query && currentView !== 'home' && currentView !== 'library' && currentView !== 'favorites') {
+        visible = visible.filter(track => `${track.name} ${track.artist} ${track.source || ''}`.toLowerCase().includes(query));
       }
-      let visible = tracks.map((track, i) => ({...track, index:i}));
-      if (currentView === 'favorites') visible = visible.filter(t => t.liked);
-      if (query) visible = visible.filter(t => `${t.name} ${t.artist} ${t.source || ''}`.toLowerCase().includes(query));
-      grid.innerHTML = visible.map(t => {
-        const source = t.type === 'youtube' ? 'YouTube' : t.type === 'soundcloud' ? 'SoundCloud' : t.type === 'spotify' ? 'Spotify' : t.type === 'apple' ? 'Apple Music' : t.type === 'vk' ? 'VK Музыка' : 'local';
-        const label = t.type === 'youtube' ? 'YT' : t.type === 'soundcloud' ? 'SC' : t.type === 'spotify' ? 'SPOTIFY' : t.type === 'apple' ? 'APPLE' : t.type === 'vk' ? 'VK MUSIC' : escapeHtml(t.name).slice(0, 30);
-        const coverClass = t.cover ? 'has-cover' : '';
-        const coverImage = t.cover ? `<img class="cover-image" src="${t.cover}" alt="Обложка ${escapeHtml(t.name)}">` : '';
-        return `<div class="album-card user-track" data-index="${t.index}">
-          <div class="cover cover-${t.color || 1} ${coverClass}">${coverImage}<div class="orb"></div><div class="cover-label">${escapeHtml(label)}</div><div class="cover-mini">muse · ${source}</div><button class="cover-edit-btn" type="button" data-cover-index="${t.index}" title="Изменить обложку" aria-label="Изменить обложку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button></div>
-          <div class="album-name">${escapeHtml(t.name)}</div><div class="album-artist">${escapeHtml(t.artist || t.source || 'Без исполнителя')}</div>
-        </div>`;
-      }).join('');
+
+      if (listMode) {
+        grid.innerHTML = visible.map(track => {
+          const source = track.type === 'jamendo' ? 'Jamendo' : track.type === 'audius' ? 'Audius' : track.type === 'youtube' ? 'YouTube' : track.type === 'soundcloud' ? 'SoundCloud' : track.type === 'spotify' ? 'Spotify' : track.type === 'apple' ? 'Apple Music' : track.type === 'vk' ? 'VK Музыка' : 'Файл';
+          const fallback = track.type === 'youtube' ? 'YT' : track.type === 'spotify' ? 'SP' : track.type === 'soundcloud' ? 'SC' : track.type === 'apple' ? 'AM' : track.type === 'audius' ? 'AU' : track.type === 'jamendo' ? 'JA' : '♪';
+          const cover = track.cover
+            ? `<img class="library-row-cover-img" src="${escapeHtml(track.cover)}" alt="Обложка ${escapeHtml(track.name)}" loading="lazy">`
+            : `<span class="library-row-cover-fallback">${fallback}</span>`;
+          return `<article class="library-track-row user-track" data-index="${track.index}" role="button" tabindex="0" aria-label="Воспроизвести ${escapeHtml(track.name)}">
+            <div class="library-row-cover">${cover}<span class="library-row-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7z"/></svg></span></div>
+            <div class="library-row-info"><div class="library-row-title">${escapeHtml(track.name || 'Без названия')}</div><div class="library-row-artist">${escapeHtml(track.artist || track.source || 'Без исполнителя')}</div><div class="library-row-source">${source}${track.cloudPlaceholder ? ' · файл в облаке' : ''}</div></div>
+            <div class="library-row-actions">
+              <button class="row-action ${track.liked ? 'liked' : ''}" type="button" data-like-index="${track.index}" aria-label="${track.liked ? 'Убрать из избранного' : 'В избранное'}" title="В избранное"><svg viewBox="0 0 24 24" fill="${track.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
+              <button class="row-action" type="button" data-share-index="${track.index}" aria-label="Отправить в Telegram" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button>
+              <button class="row-action danger" type="button" data-delete-index="${track.index}" aria-label="Удалить трек" title="Удалить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m3 4v5m6-5v5"/></svg></button>
+            </div>
+          </article>`;
+        }).join('');
+      } else {
+        grid.innerHTML = visible.map(track => {
+          const source = track.type === 'jamendo' ? 'Jamendo' : track.type === 'audius' ? 'Audius' : track.type === 'youtube' ? 'YouTube' : track.type === 'soundcloud' ? 'SoundCloud' : track.type === 'spotify' ? 'Spotify' : track.type === 'apple' ? 'Apple Music' : track.type === 'vk' ? 'VK Музыка' : 'local';
+          const label = track.type === 'jamendo' ? 'JAMENDO' : track.type === 'audius' ? 'AUDIUS' : track.type === 'youtube' ? 'YT' : track.type === 'soundcloud' ? 'SC' : track.type === 'spotify' ? 'SPOTIFY' : track.type === 'apple' ? 'APPLE' : track.type === 'vk' ? 'VK MUSIC' : escapeHtml(track.name).slice(0, 30);
+          const coverImage = track.cover ? `<img class="cover-image" src="${escapeHtml(track.cover)}" alt="Обложка ${escapeHtml(track.name)}" loading="lazy">` : '';
+          return `<div class="album-card user-track" data-index="${track.index}">
+            <div class="cover cover-${track.color || 1} ${track.cover ? 'has-cover' : ''}">${coverImage}<div class="orb"></div><div class="cover-label">${label}</div><div class="cover-mini">lunowawe · ${source}</div><button class="track-remove-btn" type="button" data-delete-index="${track.index}" title="Удалить трек" aria-label="Удалить трек">×</button><button class="track-share-btn" type="button" data-share-index="${track.index}" title="Отправить в Telegram" aria-label="Отправить в Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button></div>
+            <div class="album-name">${escapeHtml(track.name)}</div><div class="album-artist">${escapeHtml(track.artist || track.source || 'Без исполнителя')}</div>
+          </div>`;
+        }).join('');
+      }
+
       $('#emptyState').style.display = visible.length ? 'none' : 'block';
+      if (!visible.length) {
+        $('#emptyState').innerHTML = `<b>${currentView === 'favorites' ? 'Пока нет любимых треков' : currentView === 'library' ? 'Медиатека пока пуста' : 'Здесь пока тихо'}</b><span>${currentView === 'favorites' ? 'Отмечай сердечком то, что хочется переслушивать.' : 'Добавь музыку или найди её в каталоге.'}</span>`;
+      }
       $('#mixSection').style.display = currentView === 'favorites' || currentView === 'search' || currentView === 'library' ? 'none' : '';
+      if (currentView === 'home') $('#recentSection').style.display = '';
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     }
 
+    function isAudioSourceTrack(track) { return !!track && (track.type === 'local' || track.type === 'jamendo' || track.type === 'audius'); }
+
     function trackSourceLabel(track) {
-      return track?.type === 'youtube' ? 'YOUTUBE' : track?.type === 'soundcloud' ? 'SOUNDCLOUD' : track?.type === 'spotify' ? 'SPOTIFY' : track?.type === 'apple' ? 'APPLE MUSIC' : track?.type === 'vk' ? 'VK MUSIC' : track ? 'ЛОКАЛЬНЫЙ ФАЙЛ' : 'MUSE PLAYER';
+      return track?.type === 'jamendo' ? 'JAMENDO · CC MUSIC' : track?.type === 'audius' ? 'AUDIUS · OPEN MUSIC' : track?.type === 'youtube' ? 'YOUTUBE' : track?.type === 'soundcloud' ? 'SOUNDCLOUD' : track?.type === 'spotify' ? 'SPOTIFY' : track?.type === 'apple' ? 'APPLE MUSIC' : track?.type === 'vk' ? 'VK MUSIC' : track ? 'ЛОКАЛЬНЫЙ ФАЙЛ' : 'LUNOWAWE PLAYER';
     }
 
     function setCoverElement(element, track, fallbackText = 'm.') {
@@ -1292,7 +1728,9 @@
         $('#fullCoverFallback').style.display = '';
         $('#fullCoverFallback').textContent = fallback;
       }
-      $('#fullEmbedNote').textContent = track?.type === 'spotify'
+      $('#fullEmbedNote').textContent = track?.type === 'jamendo'
+        ? 'Лицензированная музыка Jamendo. Потоковое воспроизведение предоставляется самим каталогом; ссылка на автора и лицензию доступна в карточке трека.'
+        : track?.type === 'spotify'
         ? 'Полный трек запускай кнопкой ▶ внутри официального плеера ниже. Для полной версии войди в Spotify именно в этом браузере; запуск через приложение Spotify не авторизует встроенный плеер.'
         : track?.type === 'apple'
           ? 'Apple Music открывается во встроенном официальном плеере. Полные версии треков могут требовать входа в Apple Music.'
@@ -1387,7 +1825,7 @@
         $('#nowTitle').textContent = track.name;
         $('#nowArtist').textContent = track.artist || track.source || 'Без исполнителя';
         $('#externalTrackTitle').textContent = track.name;
-        setCoverElement($('#nowCover'), track, track.type === 'youtube' ? 'YT' : track.type === 'soundcloud' ? 'SC' : track.type === 'spotify' ? 'SP' : track.type === 'apple' ? 'AM' : track.type === 'vk' ? 'VK' : track.name.slice(0, 7).toUpperCase());
+        setCoverElement($('#nowCover'), track, track.type === 'youtube' ? 'YT' : track.type === 'soundcloud' ? 'SC' : track.type === 'spotify' ? 'SP' : track.type === 'apple' ? 'AM' : track.type === 'vk' ? 'VK' : track.type === 'jamendo' ? 'J.' : track.name.slice(0, 7).toUpperCase());
         syncFullPlayer();
       }
       saveExternalTracks();
@@ -1396,7 +1834,7 @@
 
     function updatePlayButton() {
       const track = tracks[currentIndex];
-      const isPaused = track && track.type !== 'local' ? !externalPlaying : audio.paused;
+      const isPaused = track && !isAudioSourceTrack(track) ? !externalPlaying : audio.paused;
       $('#playIcon').innerHTML = isPaused ? icons.play : icons.pause;
       $('#fullPlayIcon').innerHTML = isPaused ? icons.play : icons.pause;
     }
@@ -1737,6 +2175,23 @@
       widget.bind(window.SC.Widget.Events.ERROR, () => toast('SoundCloud не смог загрузить этот трек.'));
     }
 
+    async function playLocalCloudTrack(track, autoplay) {
+      let playableUrl = track.url || '';
+      // Signed URLs expire. Refresh when a cloud-only file is selected instead of reusing
+      // a stale link saved in memory after a long-running Telegram Mini App session.
+      if (!track.fileBlob && track.cloudAudioPath && cloudClient && cloudUser) {
+        const { data, error } = await cloudClient.storage.from('muse-audio').createSignedUrl(track.cloudAudioPath, 3600);
+        if (error || !data?.signedUrl) throw new Error(`Не удалось открыть «${track.name}» из облака: ${error?.message || 'ссылка недоступна'}`);
+        playableUrl = data.signedUrl;
+        track.url = playableUrl;
+      }
+      if (tracks[currentIndex] !== track) return;
+      if (!playableUrl) throw new Error('Аудиофайл пока не загружен в облако. Синхронизируй медиатеку с устройства, на котором он был добавлен.');
+      audio.src = playableUrl;
+      if (autoplay) audio.play().then(updatePlayButton).catch(() => { updatePlayButton(); toast('Не удалось воспроизвести этот файл'); });
+      else updatePlayButton();
+    }
+
     function selectTrack(index, autoplay = true) {
       tgHaptic('soft');
       if (!tracks.length) { toast('Сначала добавь музыку'); return; }
@@ -1748,7 +2203,7 @@
       clearExternalPlayer();
       $('#nowTitle').textContent = track.name;
       $('#nowArtist').textContent = track.artist || track.source || 'Без исполнителя';
-      setCoverElement($('#nowCover'), track, track.type === 'youtube' ? 'YT' : track.type === 'soundcloud' ? 'SC' : track.type === 'spotify' ? 'SP' : track.type === 'apple' ? 'AM' : track.type === 'vk' ? 'VK' : track.name.slice(0, 7).toUpperCase());
+      setCoverElement($('#nowCover'), track, track.type === 'youtube' ? 'YT' : track.type === 'soundcloud' ? 'SC' : track.type === 'spotify' ? 'SP' : track.type === 'apple' ? 'AM' : track.type === 'vk' ? 'VK' : track.type === 'jamendo' ? 'J.' : track.name.slice(0, 7).toUpperCase());
       $('#likeBtn').classList.toggle('liked', !!track.liked);
       syncFullPlayer();
       if (!$('#lyricsPanel').hidden) { $('#lyricsTrackLabel').textContent = track.name; renderLyrics(track); }
@@ -1762,9 +2217,13 @@
       } else {
         $('#externalStage').hidden = true;
         $('#embedMount').innerHTML = '';
-        audio.src = track.url;
-        if (autoplay) audio.play().then(updatePlayButton).catch(() => { updatePlayButton(); toast('Не удалось воспроизвести этот файл'); });
-        else updatePlayButton();
+        if (track.type === 'local' && track.cloudAudioPath && !track.fileBlob) {
+          playLocalCloudTrack(track, autoplay).catch(error => toast(error.message || 'Не удалось открыть аудиофайл из облака.'));
+        } else {
+          audio.src = track.url;
+          if (autoplay) audio.play().then(updatePlayButton).catch(() => { updatePlayButton(); toast('Не удалось воспроизвести этот файл'); });
+          else updatePlayButton();
+        }
       }
       renderLibrary($('#searchInput').value);
       syncFullPlayer();
@@ -1778,7 +2237,7 @@
         else { openAddDialog(); toast('Добавь музыку, чтобы начать'); }
         return;
       }
-      if (track.type === 'local') {
+      if (isAudioSourceTrack(track)) {
         if (audio.paused) audio.play().catch(() => toast('Не удалось воспроизвести этот файл'));
         else audio.pause();
       } else if (track.type === 'youtube' && ytPlayer) {
@@ -1817,19 +2276,29 @@
         const track = tracks[currentIndex];
         if (track?.type === 'youtube' && ytPlayer) ytPlayer.seekTo(0, true), ytPlayer.playVideo();
         else if (track?.type === 'soundcloud' && scWidget) scWidget.seekTo(0), scWidget.play();
-        else if (track?.type === 'local') { audio.currentTime = 0; audio.play(); }
+        else if (isAudioSourceTrack(track)) { audio.currentTime = 0; audio.play(); }
       } else if (repeatMode === 1 || currentIndex < tracks.length - 1 || isShuffle) stepTrack(1);
       else updatePlayButton();
     }
 
     function setView(view) {
       currentView = view;
+      if (view !== 'search') $('#searchInput').value = '';
+      document.body.dataset.view = view;
       document.querySelectorAll('.nav-btn,[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-      const names = {home:'Слушать',search:'Поиск',library:'Медиатека',favorites:'Любимые'};
+      const names = {home:'Слушать',search:'Поиск музыки',library:'Медиатека',favorites:'Любимые'};
       $('#crumbTitle').textContent = names[view] || 'Слушать';
       $('#hero').style.display = view === 'home' ? '' : 'none';
-      $('#searchInput').placeholder = view === 'search' ? 'Введи название трека' : 'Найти трек или исполнителя';
-      renderLibrary($('#searchInput').value);
+      $('#discoverySection').hidden = view !== 'search';
+      $('#recentSection').style.display = view === 'search' ? 'none' : '';
+      $('#searchInput').placeholder = view === 'search' ? 'Ищи музыку во внешних каталогах' : 'Найти трек в медиатеке';
+      if (view === 'search') {
+        const q = $('#searchInput').value.trim();
+        if (q.length >= 2) searchMusicCatalog(q);
+        else $('#discoveryStatus').textContent = 'Введи название трека или исполнителя в строку поиска выше.';
+      } else {
+        renderLibrary('');
+      }
       updateTelegramBackButton();
     }
 
@@ -1989,6 +2458,195 @@
       toast('Текст сохранён в медиатеке');
     }
 
+
+    // DISCOVERY: aggregated legal catalog search via the authenticated Supabase Edge Function.
+    let discoveryTimer = null;
+    function setDiscoveryStatus(message, isError = false) {
+      const node = $('#discoveryStatus');
+      node.textContent = message;
+      node.style.color = isError ? '#ff8797' : '';
+    }
+
+    function updateDiscoveryExternalLinks(query) {
+      const q = encodeURIComponent(query || 'music');
+      $('#youtubeCatalogLink').href = `https://music.youtube.com/search?q=${q}`;
+      $('#spotifyCatalogLink').href = `https://open.spotify.com/search/${q}`;
+      $('#soundcloudCatalogLink').href = `https://soundcloud.com/search?q=${q}`;
+      $('#appleCatalogLink').href = `https://music.apple.com/search?term=${q}`;
+      $('#vkCatalogLink').href = `https://vk.com/music?search=${q}`;
+    }
+
+    async function searchMusicCatalog(query) {
+      const clean = String(query || '').trim();
+      updateDiscoveryExternalLinks(clean);
+      if (clean.length < 2) {
+        discoveryResults = [];
+        $('#discoveryResults').innerHTML = '';
+        setDiscoveryStatus('Введи хотя бы два символа.');
+        return;
+      }
+      if (!cloudClient || !cloudUser) {
+        setDiscoveryStatus('Для поиска открой LUNOWAWE из Telegram и дождись подключения облачного аккаунта.', true);
+        return;
+      }
+      const requestId = ++discoveryRequestId;
+      setDiscoveryStatus('Ищем в музыкальных каталогах…');
+      $('#discoveryResults').innerHTML = '';
+      try {
+        const { data, error } = await cloudClient.functions.invoke('music-search', { body: { query: clean } });
+        if (requestId !== discoveryRequestId) return;
+        if (error) throw new Error(error.message || 'Не удалось выполнить поиск. Проверь Edge Function music-search.');
+        discoveryResults = Array.isArray(data?.results) ? data.results : [];
+        renderDiscoveryResults();
+        const notes = [];
+        if (data?.sources?.jamendo === 'missing-key') notes.push('Jamendo не подключён: добавь JAMENDO_CLIENT_ID в Edge Function Secrets.');
+        if (data?.sources?.audius === 'missing-key') notes.push('Audius API key не задан: можно добавить AUDIUS_API_KEY для увеличения лимитов поиска.');
+        if (data?.sources?.youtube === 'missing-key') notes.push('YouTube поиск отключён: добавь YOUTUBE_API_KEY в Edge Function Secrets.');
+        if (data?.sources?.apple?.startsWith?.('error:')) notes.push('Apple Music каталог временно не ответил.');
+        if (data?.sources?.soundcloud === 'missing-key') notes.push('SoundCloud поиск не подключён: добавь SOUNDCLOUD_CLIENT_ID и SOUNDCLOUD_CLIENT_SECRET в Edge Function Secrets.');
+        if (data?.sources?.spotify === 'missing-key') notes.push('Spotify поиск не подключён: добавь SPOTIFY_CLIENT_ID и SPOTIFY_CLIENT_SECRET в Edge Function Secrets.');
+        for (const [sourceKey, status] of Object.entries(data?.sources || {})) {
+          if (typeof status === 'string' && status.startsWith('error:') && !['apple'].includes(sourceKey)) notes.push(`${sourceKey}: ${status.slice(6)}`);
+        }
+        setDiscoveryStatus(discoveryResults.length ? `Найдено: ${discoveryResults.length}. ${notes.join(' ')}` : (notes.join(' ') || 'Ничего не найдено. Попробуй другое название.'));
+      } catch (error) {
+        if (requestId !== discoveryRequestId) return;
+        console.error('Music catalog search:', error);
+        setDiscoveryStatus(error.message || 'Поиск временно недоступен.', true);
+      }
+    }
+
+    function renderDiscoveryResults() {
+      const host = $('#discoveryResults');
+      const filtered = discoveryFilter === 'all' ? discoveryResults : discoveryResults.filter(item => item.sourceKey === discoveryFilter);
+      host.innerHTML = '';
+      filtered.forEach((item, index) => {
+        const originalIndex = discoveryResults.indexOf(item);
+        const card = document.createElement('article');
+        card.className = 'catalog-card';
+        let cover;
+        if (item.coverUrl) {
+          cover = document.createElement('img'); cover.className = 'catalog-cover'; cover.src = item.coverUrl; cover.alt = '';
+          cover.loading = 'lazy'; cover.referrerPolicy = 'no-referrer';
+        } else {
+          cover = document.createElement('div'); cover.className = 'catalog-cover-fallback'; cover.textContent = item.sourceKey === 'youtube' ? 'YT' : item.sourceKey === 'jamendo' ? 'J.' : item.sourceKey === 'audius' ? 'AU' : item.sourceKey === 'soundcloud' ? 'SC' : item.sourceKey === 'spotify' ? 'SP' : 'AM';
+        }
+        const info = document.createElement('div'); info.className = 'catalog-info';
+        const title = document.createElement('div'); title.className = 'catalog-title'; title.textContent = item.title || 'Без названия';
+        const artist = document.createElement('div'); artist.className = 'catalog-artist'; artist.textContent = item.artist || item.source || '';
+        const source = document.createElement('div'); source.className = 'catalog-source'; source.textContent = item.source || '';
+        info.append(title, artist, source);
+        card.append(cover, info);
+        const actions = document.createElement('div'); actions.className = 'catalog-actions';
+        const play = document.createElement('button'); play.type = 'button'; play.className = 'catalog-action primary'; play.textContent = item.sourceKey === 'apple' ? 'Открыть плеер' : 'Слушать';
+        play.addEventListener('click', () => addDiscoveryTrack(originalIndex, true));
+        const add = document.createElement('button'); add.type = 'button'; add.className = 'catalog-action'; add.textContent = 'В медиатеку';
+        add.addEventListener('click', () => addDiscoveryTrack(originalIndex, false));
+        actions.append(play, add); card.append(actions);
+        if (item.license) {
+          const license = document.createElement('div'); license.className = 'catalog-license';
+          license.textContent = `Лицензия: ${item.license}${item.downloadAllowed ? ' · загрузка разрешена автором' : ''}`;
+          card.append(license);
+        }
+        host.append(card);
+      });
+    }
+
+    async function addDiscoveryTrack(index, autoplay) {
+      const item = discoveryResults[index];
+      if (!item) return;
+      try {
+        let track;
+        if (item.sourceKey === 'jamendo') {
+          track = {
+            id: `jamendo-${item.id}`, type:'jamendo', source:'Jamendo', url:item.audioUrl,
+            name:item.title, artist:item.artist, cover:item.coverUrl || '', jamendoId:String(item.id),
+            shareUrl:item.shareUrl || '', licenseUrl:item.licenseUrl || '', license:item.license || '',
+            downloadAllowed:!!item.downloadAllowed, duration:Number(item.duration) || 0,
+            liked:false, color:tracks.length % 8 + 1
+          };
+        } else if (item.sourceKey === 'audius') {
+          track = {
+            id: `audius-${item.id}`, type:'audius', source:'Audius', url:item.audioUrl,
+            name:item.title || 'Трек Audius', artist:item.artist || 'Audius', cover:item.coverUrl || '',
+            audiusTrackId:String(item.id), shareUrl:item.shareUrl || item.url || '',
+            duration:Number(item.duration) || 0, liked:false, color:tracks.length % 8 + 1
+          };
+        } else if (item.sourceKey === 'youtube') {
+          track = parseExternalUrl(item.url);
+          track.name = item.title || track.name; track.artist = item.artist || track.artist; track.cover = item.coverUrl || '';
+        } else if (['apple','spotify','soundcloud'].includes(item.sourceKey)) {
+          track = parseExternalUrl(item.url);
+          track.name = item.title || track.name; track.artist = item.artist || track.artist; track.cover = item.coverUrl || '';
+        }
+        if (!track) throw new Error('Не удалось добавить результат каталога.');
+        const existingIndex = tracks.findIndex(t => (t.jamendoId && t.jamendoId === track.jamendoId) || (t.type === track.type && t.url === track.url));
+        if (existingIndex >= 0) {
+          if (autoplay) { setView('library'); selectTrack(existingIndex); }
+          else toast('Этот трек уже есть в медиатеке');
+          return;
+        }
+        tracks.push(track);
+        await saveExternalTracks();
+        renderLibrary($('#searchInput').value);
+        if (autoplay) { setView('library'); selectTrack(tracks.length - 1); }
+        else toast('Добавлено в медиатеку');
+      } catch (error) { toast(error.message || 'Не удалось добавить трек'); }
+    }
+
+    async function shareTrackToTelegram(track, button = null) {
+      if (!track) { toast('Сначала выбери трек'); return; }
+      if (!telegramApp || !cloudClient || !cloudUser || !cloudSession) { toast('Отправка доступна после входа в Telegram и подключения облака.'); return; }
+      if (button) button.disabled = true;
+      try {
+        await queueCloudPush();
+        const { data, error } = await cloudClient.functions.invoke('telegram-share', {
+          body: { trackId: track.id, initData: telegramApp.initData }
+        });
+        if (error) throw new Error(error.message || 'Не удалось подготовить отправку. Проверь Edge Function telegram-share.');
+        const preparedId = data?.prepared_message_id;
+        if (!preparedId) throw new Error('Telegram не вернул идентификатор подготовленного сообщения.');
+        if (typeof telegramApp.shareMessage === 'function') {
+          telegramApp.shareMessage(preparedId, sent => {
+            if (sent) toast('Трек отправлен в Telegram');
+            else toast('Отправка отменена');
+          });
+        } else {
+          const shareUrl = data?.fallback_url || track.shareUrl || track.url;
+          if (shareUrl) telegramApp.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(`${track.name} — ${track.artist || 'LUNOWAWE'}`)}`);
+          else toast('Обнови Telegram до версии с поддержкой отправки из Mini App.');
+        }
+      } catch (error) {
+        console.error('Telegram share:', error);
+        toast(error.message || 'Не удалось отправить трек');
+      } finally { if (button) button.disabled = false; }
+    }
+
+    async function shareCurrentTrack() {
+      await shareTrackToTelegram(tracks[currentIndex], $('#shareTrackBtn'));
+    }
+
+    async function deleteTrackAt(index) {
+      const track = tracks[index];
+      if (!track) return;
+      pendingCloudDeletes.add(track.id);
+      persistPendingCloudDeletes();
+      const wasCurrent = index === currentIndex;
+      tracks.splice(index, 1);
+      if (index < currentIndex) currentIndex--;
+      if (wasCurrent) {
+        audio.pause(); clearExternalPlayer(); currentIndex = -1;
+        if (tracks.length) selectTrack(Math.min(index, tracks.length - 1), false);
+        else {
+          $('#nowTitle').textContent = 'Выбери свой трек'; $('#nowArtist').textContent = 'Твоя музыка ждёт';
+          setCoverElement($('#nowCover'), null, 'L.'); syncFullPlayer(); paintProgress(0);
+        }
+      }
+      renderLibrary($('#searchInput').value);
+      await saveExternalTracks();
+      toast('Трек удалён. Изменение отправлено в облако.');
+    }
+
     // CLOUD LIBRARY (Supabase Auth + Postgres + private Storage)
     function cloudSetStatus(title, message, online = false) {
       $('#cloudStatusTitle').textContent = title;
@@ -2001,7 +2659,7 @@
       const meta = user.user_metadata || {};
       const fullName = [meta.given_name, meta.family_name].filter(Boolean).join(' ').trim();
       const username = meta.preferred_username || meta.username;
-      return meta.name || fullName || (username ? `@${username}` : '') || user.email || 'Пользователь Telegram';
+      return meta.name || fullName || (username ? `@${username}` : '') || (user.email && !String(user.email).endsWith('@users.lunowawe.invalid') ? user.email : '') || 'Пользователь Telegram';
     }
 
     function setLoginGateStatus(message, isError = false) {
@@ -2013,6 +2671,7 @@
 
     function updateCloudUI() {
       const signedIn = !!cloudUser;
+      const hasTelegramInitData = !!(telegramApp && telegramApp.initData);
       $('#cloudSetupNote').hidden = cloudConfigured;
       $('#cloudAuthForm').hidden = !cloudConfigured || signedIn;
       $('#cloudAccountActions').hidden = !signedIn;
@@ -2020,20 +2679,29 @@
       $('#cloudTopButton').style.color = signedIn ? 'var(--red)' : '';
       const accountLabel = cloudUserLabel();
       $('#profileName').textContent = accountLabel;
-      $('#profileSub').textContent = signedIn ? 'Telegram подключён · облако активно' : (cloudConfigured ? 'Войти через Telegram' : 'Облако не настроено');
+      $('#profileSub').textContent = signedIn ? 'Telegram подключён · облако активно' : (cloudConfigured ? 'Только Telegram Mini App' : 'Облако не настроено');
       const initial = accountLabel.trim().charAt(0).toUpperCase() || 'L';
       $('.avatar').textContent = initial;
       $('#loginGate').hidden = !cloudConfigured || signedIn;
+
       if (!cloudConfigured) {
-        cloudSetStatus('Облако не настроено', 'Добавь Project URL и публичный Publishable key в supabase-config.js. Для входа также нужно включить Telegram OIDC в Supabase.', false);
-        setLoginGateStatus('Сначала нужно подключить Supabase и Telegram Login.', true);
+        cloudSetStatus('Облако не настроено', 'Добавь Project URL и публичный Publishable key в supabase-config.js, затем разверни Edge Function telegram-login.', false);
+        setLoginGateStatus('Облачная авторизация ещё не настроена.', true);
       } else if (signedIn) {
         const synced = cloudLastSyncedAt ? `Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleString()}.` : 'Аккаунт авторизован.';
-        cloudSetStatus('Аккаунт Telegram подключён', `${accountLabel}\n${synced} Треки, обложки, избранное и тексты синхронизируются.`, true);
+        cloudSetStatus('Telegram подключён', `${accountLabel}\n${synced} Треки, обложки, избранное и тексты синхронизируются.`, true);
         setLoginGateStatus('Вход выполнен. Добро пожаловать в LUNOWAWE.');
+      } else if (!hasTelegramInitData) {
+        cloudSetStatus('Открой LUNOWAWE в Telegram', 'Этот сервис доступен только как Telegram Mini App. Открой приложение через кнопку меню своего бота.', false);
+        setLoginGateStatus('LUNOWAWE работает только внутри Telegram. Открой Mini App через своего бота.', true);
       } else {
-        cloudSetStatus('Вход через Telegram', 'Подтверди вход в Telegram. После подтверждения ты автоматически вернёшься в LUNOWAWE.', false);
-        setLoginGateStatus('После подтверждения в Telegram ты автоматически вернёшься в приложение.');
+        cloudSetStatus('Telegram готов к подключению', 'Вход выполняется внутри Mini App. Нажми кнопку, если автоматическое подключение не сработало.', false);
+        setLoginGateStatus('Нажми «Продолжить в LUNOWAWE», чтобы повторить подключение.');
+      }
+      const loginDisabled = !cloudConfigured || !hasTelegramInitData;
+      for (const id of ['loginTelegramBtn', 'cloudTelegramSignInBtn']) {
+        const button = $('#' + id);
+        if (button && !button.dataset.busy) button.disabled = loginDisabled;
       }
     }
 
@@ -2048,40 +2716,78 @@
     function cloudBusy(busy) {
       for (const id of ['loginTelegramBtn', 'cloudTelegramSignInBtn', 'cloudSyncBtn', 'cloudSignOutBtn']) {
         const button = $('#' + id);
-        if (button) button.disabled = !!busy;
+        if (!button) continue;
+        button.dataset.busy = busy ? 'true' : '';
+        const loginButton = id === 'loginTelegramBtn' || id === 'cloudTelegramSignInBtn';
+        button.disabled = !!busy || (loginButton && !(telegramApp && telegramApp.initData && cloudConfigured));
       }
     }
 
-    async function cloudSignInTelegram() {
+    async function cloudSignInTelegram({ silent = false } = {}) {
       if (!cloudClient) {
         const message = 'Supabase не подключён. Проверь URL и Publishable key в supabase-config.js.';
         setLoginGateStatus(message, true);
         cloudSetStatus('Supabase не подключён', message, false);
-        toast(message);
-        return;
+        if (!silent) toast(message);
+        return false;
       }
+
+      const initData = telegramApp?.initData || '';
+      if (!initData) {
+        const message = 'LUNOWAWE доступен только внутри Telegram Mini App. Открой приложение через своего бота.';
+        setLoginGateStatus(message, true);
+        cloudSetStatus('Нет данных Telegram', message, false);
+        if (!silent) toast(message);
+        return false;
+      }
+
       cloudBusy(true);
-      setLoginGateStatus('Открываем подтверждение Telegram…');
-      cloudSetStatus('Переходим в Telegram…', 'Подтверди вход. После авторизации Telegram вернёт тебя в LUNOWAWE.', false);
+      setLoginGateStatus('Проверяем Telegram-аккаунт…');
+      cloudSetStatus('Подключаем Telegram…', 'Проверяем подпись Telegram на сервере и создаём защищённую сессию.', false);
       try {
-        const redirectTo = `${window.location.origin}${window.location.pathname}`;
-        const { data, error } = await cloudClient.auth.signInWithOAuth({
-          provider: 'custom:telegram',
-          options: {
-            redirectTo,
-            scopes: 'openid profile',
-            skipBrowserRedirect: true
-          }
+        const config = window.MUSE_SUPABASE_CONFIG || {};
+        const functionUrl = `${String(config.url).replace(/\/$/, '')}/functions/v1/telegram-login`;
+        const response = await fetch(functionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': config.anonKey
+          },
+          body: JSON.stringify({ initData })
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const detail = payload.error || payload.message || `Ошибка сервера (${response.status})`;
+          throw new Error(detail);
+        }
+        const session = payload.session || payload;
+        if (!session.access_token || !session.refresh_token) {
+          throw new Error('Сервер не вернул Supabase-сессию. Проверь функцию telegram-login.');
+        }
+        const { data, error } = await cloudClient.auth.setSession({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token
         });
         if (error) throw error;
-        if (!data?.url) throw new Error('Supabase не вернул ссылку авторизации. Проверь, что провайдер custom:telegram создан и включён.');
-        window.location.assign(data.url);
+        cloudSession = data.session;
+        cloudUser = data.user || data.session?.user || null;
+        updateCloudUI();
+        ensureCloudRealtimeSubscription();
+        await pullCloudLibrary();
+        await uploadLibraryToCloud();
+        await pullCloudLibrary();
+        cloudSetStatus('Telegram подключён', 'Твоя облачная медиатека синхронизирована. Изменения на других устройствах будут появляться автоматически.', true);
+        if ($('#loginGate')) $('#loginGate').hidden = true;
+        if (!silent) toast('Добро пожаловать в LUNOWAWE');
+        return true;
       } catch (error) {
-        console.error('Telegram OAuth error:', error);
-        const message = error.message || 'Не удалось начать вход через Telegram.';
+        console.error('Telegram Mini App authentication:', error);
+        const message = error.message || 'Не удалось войти через Telegram.';
         setLoginGateStatus(message, true);
-        cloudSetStatus('Не удалось открыть Telegram Login', message, false);
-        toast(message);
+        cloudSetStatus('Не удалось подключить Telegram', message, false);
+        if (!silent) toast(message);
+        return false;
+      } finally {
         cloudBusy(false);
       }
     }
@@ -2095,6 +2801,7 @@
         cloudSession = null;
         cloudUser = null;
         cloudLastSyncedAt = null;
+        if (cloudRealtimeChannel) { await cloudClient.removeChannel(cloudRealtimeChannel); cloudRealtimeChannel = null; cloudRealtimeUserId = null; }
         updateCloudUI();
         toast('Вышел из облачного аккаунта. Локальная копия осталась на устройстве.');
       } catch (error) { toast(error.message || 'Не удалось выйти'); }
@@ -2109,115 +2816,282 @@
       return cloudPushQueue;
     }
 
+    async function fetchAllCloudTrackRows(columns = '*') {
+      if (!cloudClient || !cloudUser) return [];
+      const all = [];
+      const pageSize = 250;
+      for (let from = 0; ; from += pageSize) {
+        const { data, error } = await cloudClient.from('muse_tracks')
+          .select(columns).eq('user_id', cloudUser.id)
+          .order('sort_order', { ascending: true }).order('track_id', { ascending: true }).range(from, from + pageSize - 1);
+        if (error) throw new Error(`Не удалось прочитать облачную медиатеку: ${error.message}`);
+        const page = data || [];
+        all.push(...page);
+        if (page.length < pageSize) break;
+      }
+      return all;
+    }
+
     async function uploadLibraryToCloud() {
-      if (!cloudClient || !cloudUser || cloudPulling) return;
+      if (!cloudClient || !cloudUser || cloudPulling || cloudPushInProgress) return;
       const userId = cloudUser.id;
-      cloudSetStatus('Сохраняем в облако…', 'Загружаем изменения медиатеки.', true);
-      const rows = [];
-      for (let index = 0; index < tracks.length; index++) {
-        const track = tracks[index];
-        if (!track.id) track.id = makeTrackId();
-        let audioPath = track.cloudAudioPath || null;
-        let coverPath = track.cloudCoverPath || null;
+      cloudPushInProgress = true;
+      try {
+        cloudSetStatus('Сохраняем в облако…', 'Передаём только новые и изменённые треки, не перезаписывая более свежие версии.', true);
+        const remoteRows = await fetchAllCloudTrackRows('track_id,sort_order,deleted_at,updated_at,audio_path,cover_path');
+        const remoteById = new Map(remoteRows.map(row => [row.track_id, row]));
+        const rows = [];
+        const syncVersions = new Map();
+        const now = new Date().toISOString();
 
-        if (track.type === 'local' && track.fileBlob && !audioPath) {
-          if (track.fileBlob.size > 50 * 1024 * 1024) throw new Error(`Файл «${track.name}» больше 50 МБ. Бесплатный тариф Supabase не принимает такие файлы.`);
-          const ext = (track.fileBlob.name?.split('.').pop() || 'audio').toLowerCase().replace(/[^a-z0-9]/g, '') || 'audio';
-          audioPath = `${userId}/${track.id}.${ext}`;
-          const { error } = await cloudClient.storage.from('muse-audio').upload(audioPath, track.fileBlob, {
-            upsert: true, cacheControl: '3600', contentType: track.fileBlob.type || 'application/octet-stream'
+        for (let index = 0; index < tracks.length; index++) {
+          const track = tracks[index];
+          if (!track.id) track.id = makeTrackId();
+          const remote = remoteById.get(track.id);
+          const localStamp = Date.parse(track.localUpdatedAt || '') || 0;
+          const remoteStamp = Date.parse(remote?.updated_at || '') || 0;
+
+          // A tombstone is authoritative unless this device has a genuinely newer edit.
+          if (remote?.deleted_at && !(track.cloudDirty && localStamp > remoteStamp)) continue;
+          // Do not let an offline/stale local snapshot overwrite a newer cloud version.
+          if (remote && remoteStamp > localStamp) {
+            track.cloudDirty = false;
+            track.cloudAudioDirty = false;
+            track.cloudCoverDirty = false;
+            cloudRealtimePullPending = true;
+            continue;
+          }
+          // Existing clean rows are not sent back to Postgres. This avoids stale-device overwrites.
+          if (remote && !track.cloudDirty) continue;
+
+          let audioPath = track.cloudAudioPath || remote?.audio_path || null;
+          let coverPath = track.cloudCoverPath || remote?.cover_path || null;
+
+          if (track.type === 'local' && track.fileBlob && (!audioPath || track.cloudAudioDirty)) {
+            if (track.fileBlob.size > 50 * 1024 * 1024) throw new Error(`Файл «${track.name}» больше 50 МБ. Бесплатный тариф Supabase не принимает такие файлы.`);
+            const ext = (track.fileBlob.name?.split('.').pop() || 'audio').toLowerCase().replace(/[^a-z0-9]/g, '') || 'audio';
+            audioPath = audioPath || `${userId}/${track.id}.${ext}`;
+            const { error } = await cloudClient.storage.from('muse-audio').upload(audioPath, track.fileBlob, {
+              upsert: true, cacheControl: '3600', contentType: track.fileBlob.type || 'application/octet-stream'
+            });
+            if (error) throw new Error(`Не удалось загрузить «${track.name}»: ${error.message}`);
+            track.cloudAudioPath = audioPath;
+          }
+
+          if (track.cover && track.cover.startsWith('data:') && (!coverPath || track.cloudCoverDirty)) {
+            const coverBlob = await (await fetch(track.cover)).blob();
+            coverPath = coverPath || `${userId}/${track.id}.jpg`;
+            const { error } = await cloudClient.storage.from('muse-covers').upload(coverPath, coverBlob, {
+              upsert: true, cacheControl: '3600', contentType: coverBlob.type || 'image/jpeg'
+            });
+            if (error) throw new Error(`Не удалось загрузить обложку «${track.name}»: ${error.message}`);
+            track.cloudCoverPath = coverPath;
+          }
+
+          const updatedAt = track.localUpdatedAt || now;
+          syncVersions.set(track.id, { updatedAt, localUpdatedAt: track.localUpdatedAt || '' });
+          const metadata = {
+            videoId: track.videoId || '', playlistId: track.playlistId || '', isCollection: !!track.isCollection,
+            spotifyId: track.spotifyId || '', spotifyKind: track.spotifyKind || '', spotifyUri: track.spotifyUri || '',
+            appleKind: track.appleKind || '', appleEmbedUrl: track.appleEmbedUrl || '',
+            jamendoId: track.jamendoId || '', jamendoShareUrl: track.jamendoShareUrl || track.shareUrl || '',
+            audiusTrackId: track.audiusTrackId || '', audiusShareUrl: track.audiusShareUrl || track.shareUrl || '',
+            licenseUrl: track.licenseUrl || '', license: track.license || '', downloadAllowed: !!track.downloadAllowed,
+            duration: Number(track.duration) || 0,
+            lyrics: track.lyrics || '', syncedLyrics: track.syncedLyrics || '',
+            lyricsSource: track.lyricsSource || '', lyricsId: track.lyricsId || '', color: track.color || 1
+          };
+          rows.push({
+            user_id: userId, track_id: track.id, sort_order: index,
+            type: track.type, source: track.source || '', name: track.name || 'Без названия', artist: track.artist || '',
+            external_url: track.type === 'local' ? null : (track.url || null),
+            audio_path: audioPath, cover_path: coverPath,
+            cover_url: coverPath ? null : (track.cover && !track.cover.startsWith('data:') ? track.cover : null),
+            liked: !!track.liked, metadata, deleted_at: null, updated_at: updatedAt
           });
-          if (error) throw new Error(`Не удалось загрузить «${track.name}»: ${error.message}`);
-          track.cloudAudioPath = audioPath;
         }
 
-        if (track.cover && track.cover.startsWith('data:') && !coverPath) {
-          const coverBlob = await (await fetch(track.cover)).blob();
-          coverPath = `${userId}/${track.id}.jpg`;
-          const { error } = await cloudClient.storage.from('muse-covers').upload(coverPath, coverBlob, {
-            upsert: true, cacheControl: '3600', contentType: coverBlob.type || 'image/jpeg'
-          });
-          if (error) throw new Error(`Не удалось загрузить обложку «${track.name}»: ${error.message}`);
-          track.cloudCoverPath = coverPath;
+        for (let offset = 0; offset < rows.length; offset += 200) {
+          const batch = rows.slice(offset, offset + 200);
+          const { error } = await cloudClient.from('muse_tracks').upsert(batch, { onConflict:'user_id,track_id' });
+          if (error) throw new Error(`Не удалось синхронизировать медиатеку: ${error.message}`);
+        }
+        if (rows.length) {
+          for (const track of tracks) {
+            const version = syncVersions.get(track.id);
+            if (version && (track.localUpdatedAt || '') === version.localUpdatedAt) {
+              track.cloudUpdatedAt = version.updatedAt;
+              track.cloudDirty = false;
+              track.cloudAudioDirty = false;
+              track.cloudCoverDirty = false;
+              track.cloudSynced = true;
+            }
+          }
         }
 
-        const metadata = {
-          videoId: track.videoId || '', playlistId: track.playlistId || '', isCollection: !!track.isCollection,
-          spotifyId: track.spotifyId || '', spotifyKind: track.spotifyKind || '', spotifyUri: track.spotifyUri || '',
-          appleKind: track.appleKind || '', appleEmbedUrl: track.appleEmbedUrl || '',
-          lyrics: track.lyrics || '', syncedLyrics: track.syncedLyrics || '',
-          lyricsSource: track.lyricsSource || '', lyricsId: track.lyricsId || '', color: track.color || 1
-        };
-        rows.push({
-          user_id: userId, track_id: track.id, sort_order: index,
-          type: track.type, source: track.source || '', name: track.name || 'Без названия', artist: track.artist || '',
-          external_url: track.type === 'local' ? null : (track.url || null),
-          audio_path: audioPath, cover_path: coverPath,
-          cover_url: coverPath ? null : (track.cover && !track.cover.startsWith('data:') ? track.cover : null),
-          liked: !!track.liked, metadata
-        });
+        // Tombstones stop deleted cloud entries from being re-imported by another device.
+        const allRemoteRows = await fetchAllCloudTrackRows('track_id,sort_order,deleted_at,audio_path,cover_path,updated_at');
+        const deletedAt = new Date().toISOString();
+        for (const remote of allRemoteRows) {
+          const pendingDelete = pendingCloudDeletes.has(remote.track_id);
+          if (pendingDelete && !remote.deleted_at) {
+            const { error: markError } = await cloudClient.from('muse_tracks')
+              .update({ deleted_at: deletedAt, updated_at: deletedAt })
+              .eq('user_id', userId).eq('track_id', remote.track_id);
+            if (markError) throw new Error(`Не удалось синхронизировать удаление трека: ${markError.message}`);
+            if (remote.audio_path) await cloudClient.storage.from('muse-audio').remove([remote.audio_path]);
+            if (remote.cover_path) await cloudClient.storage.from('muse-covers').remove([remote.cover_path]);
+            pendingCloudDeletes.delete(remote.track_id);
+          } else if (pendingDelete && remote.deleted_at) pendingCloudDeletes.delete(remote.track_id);
+        }
+        persistPendingCloudDeletes();
+        cloudLastSyncedAt = Date.now();
+        await writeLibraryRecords();
+        updateCloudUI();
+        $('#cloudStatusText').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек сохранён' : 'треков сохранено'} в облаке. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
+      } finally {
+        cloudPushInProgress = false;
+        if (cloudRealtimePullPending) {
+          cloudRealtimePullPending = false;
+          scheduleRealtimeCloudPull();
+        }
       }
-
-      if (rows.length) {
-        const { error } = await cloudClient.from('muse_tracks').upsert(rows, { onConflict:'user_id,track_id' });
-        if (error) throw new Error(`Не удалось синхронизировать медиатеку: ${error.message}`);
-      }
-      cloudLastSyncedAt = Date.now();
-      await writeLibraryRecords(); // Keep cloud object paths in the local recovery cache.
-      updateCloudUI();
-      $('#cloudStatusText').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек сохранён' : 'треков сохранено'} в облаке. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
     }
 
     async function pullCloudLibrary() {
       if (!cloudClient || !cloudUser) return;
-      cloudPulling = true;
-      try {
-        cloudSetStatus('Загружаем медиатеку…', 'Получаем треки и обложки из твоего аккаунта.', true);
-        const { data: rows, error } = await cloudClient.from('muse_tracks').select('*').order('sort_order', { ascending:true });
-        if (error) throw new Error(`Не удалось прочитать облачную медиатеку: ${error.message}`);
-        const localById = new Map(tracks.map(track => [track.id, track]));
-        const cloudTracks = [];
-        for (const row of (rows || [])) {
-          const existing = localById.get(row.track_id);
-          const metadata = row.metadata || {};
-          let audioUrl = '';
-          let coverUrl = row.cover_url || '';
-          if (row.audio_path) {
-            const { data, error: signedError } = await cloudClient.storage.from('muse-audio').createSignedUrl(row.audio_path, 3600);
-            if (signedError) throw new Error(`Не удалось открыть аудиофайл «${row.name}»: ${signedError.message}`);
-            audioUrl = data?.signedUrl || '';
+      if (cloudPullPromise) return cloudPullPromise;
+      cloudPullPromise = (async () => {
+        cloudPulling = true;
+        try {
+          cloudSetStatus('Загружаем медиатеку…', 'Получаем последние изменения и обложки из твоего аккаунта.', true);
+          const currentTrackId = currentIndex >= 0 ? tracks[currentIndex]?.id : null;
+          const allRows = await fetchAllCloudTrackRows('*');
+          const knownCloudIds = new Set(allRows.map(row => row.track_id));
+          const rows = allRows.filter(row => !row.deleted_at && !pendingCloudDeletes.has(row.track_id));
+          const localById = new Map(tracks.map(track => [track.id, track]));
+          const cloudTracks = [];
+
+          // Resolve signed storage URLs in small parallel batches. One missing object must
+          // never hide the other tracks, and sequential requests become very slow at scale.
+          const batchSize = 12;
+          for (let batchStart = 0; batchStart < rows.length; batchStart += batchSize) {
+            const batchRows = rows.slice(batchStart, batchStart + batchSize);
+            const builtTracks = await Promise.all(batchRows.map(async row => {
+              const existing = localById.get(row.track_id);
+              const remoteStamp = Date.parse(row.updated_at || 0) || 0;
+              const localStamp = Date.parse(existing?.localUpdatedAt || 0) || 0;
+              const keepLocalDirty = !!(existing?.cloudDirty && localStamp >= remoteStamp);
+              if (keepLocalDirty) {
+                return {
+                  ...existing,
+                  cloudUpdatedAt: row.updated_at || existing.cloudUpdatedAt || '',
+                  cloudAudioPath: row.audio_path || existing.cloudAudioPath || '',
+                  cloudCoverPath: row.cover_path || existing.cloudCoverPath || '',
+                  cloudSynced: true
+                };
+              }
+
+              let audioUrl = '';
+              let coverUrl = row.cover_url || '';
+              const [audioResult, coverResult] = await Promise.all([
+                row.audio_path
+                  ? cloudClient.storage.from('muse-audio').createSignedUrl(row.audio_path, 3600)
+                  : Promise.resolve({ data: null, error: null }),
+                row.cover_path
+                  ? cloudClient.storage.from('muse-covers').createSignedUrl(row.cover_path, 3600)
+                  : Promise.resolve({ data: null, error: null })
+              ]);
+              if (audioResult.error) console.warn(`Audio object unavailable for ${row.track_id}:`, audioResult.error.message);
+              if (coverResult.error) console.warn(`Cover object unavailable for ${row.track_id}:`, coverResult.error.message);
+              audioUrl = audioResult.data?.signedUrl || '';
+              if (row.cover_path) coverUrl = coverResult.data?.signedUrl || '';
+
+              const keepCachedBlob = !!(existing?.fileBlob && existing.cloudAudioPath === (row.audio_path || '') && existing.cloudUpdatedAt === (row.updated_at || ''));
+              const metadata = row.metadata || {};
+              return {
+                ...metadata, id:row.track_id, type:row.type, source:row.source || '', name:row.name || 'Без названия', artist:row.artist || '',
+                shareUrl: metadata.audiusShareUrl || metadata.jamendoShareUrl || existing?.shareUrl || '',
+                url: row.type === 'local' ? (keepCachedBlob ? existing.url : audioUrl) : (row.external_url || ''),
+                fileBlob: keepCachedBlob ? existing.fileBlob : null,
+                cover: coverUrl || (existing?.cover?.startsWith('data:') && !row.cover_path ? existing.cover : ''),
+                cloudAudioPath:row.audio_path || '', cloudCoverPath:row.cover_path || '', liked:!!row.liked,
+                cloudPlaceholder:row.type === 'local' && !audioUrl && !keepCachedBlob,
+                color:metadata.color || 1, cloudSynced:true, cloudUpdatedAt:row.updated_at || '',
+                localUpdatedAt:'', cloudDirty:false, cloudAudioDirty:false, cloudCoverDirty:false
+              };
+            }));
+            cloudTracks.push(...builtTracks);
           }
-          if (row.cover_path) {
-            const { data, error: coverError } = await cloudClient.storage.from('muse-covers').createSignedUrl(row.cover_path, 3600);
-            if (coverError) throw new Error(`Не удалось открыть обложку «${row.name}»: ${coverError.message}`);
-            coverUrl = data?.signedUrl || '';
+
+          // Local-only rows survive the first pull and are marked dirty so they are uploaded once.
+          const localOnly = tracks.filter(track => !knownCloudIds.has(track.id) && !pendingCloudDeletes.has(track.id));
+          for (const track of localOnly) {
+            if (!track.cloudDirty) {
+              track.cloudDirty = true;
+              track.localUpdatedAt = track.localUpdatedAt || new Date().toISOString();
+              if (track.type === 'local' && track.fileBlob) track.cloudAudioDirty = true;
+              if (track.cover && track.cover.startsWith('data:')) track.cloudCoverDirty = true;
+            }
           }
-          cloudTracks.push({
-            ...metadata, id:row.track_id, type:row.type, source:row.source || '', name:row.name || 'Без названия', artist:row.artist || '',
-            url: row.type === 'local' ? (existing?.fileBlob ? existing.url : audioUrl) : (row.external_url || ''),
-            fileBlob: existing?.fileBlob || null, cover: coverUrl || (existing?.cover?.startsWith('data:') ? existing.cover : ''),
-            cloudAudioPath:row.audio_path || '', cloudCoverPath:row.cover_path || '', liked:!!row.liked,
-            cloudPlaceholder:row.type === 'local' && !audioUrl && !existing?.fileBlob, color:metadata.color || 1
-          });
+          const mergedTracks = cloudTracks.concat(localOnly);
+          tracks.length = 0;
+          for (const mergedTrack of mergedTracks) tracks.push(mergedTrack);
+          currentIndex = currentTrackId ? tracks.findIndex(track => track.id === currentTrackId) : -1;
+          renderLibrary(currentView === 'search' ? $('#searchInput').value : '');
+          if (currentIndex === -1 && tracks.length) selectTrack(0, false);
+          else if (currentIndex >= 0) {
+            const currentTrack = tracks[currentIndex];
+            $('#nowTitle').textContent = currentTrack.name || 'Без названия';
+            $('#nowArtist').textContent = currentTrack.artist || currentTrack.source || '';
+            setCoverElement($('#nowCover'), currentTrack, 'LW');
+            syncFullPlayer();
+          }
+          await saveExternalTracks({ skipCloud:true });
+          cloudLastSyncedAt = Date.now();
+          updateCloudUI();
+          $('#cloudStatusText').textContent = `${rows.length} ${rows.length === 1 ? 'трек загружен' : 'треков загружено'} из облака. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
+        } catch (error) {
+          console.error('Cloud sync error:', error);
+          cloudSetStatus('Ошибка синхронизации', error.message || 'Проверь SQL-настройки и Storage buckets.', false);
+          toast(error.message || 'Не удалось загрузить облачную медиатеку');
+          throw error;
+        } finally {
+          cloudPulling = false;
+          if (cloudRealtimePullPending && !cloudPushInProgress) {
+            cloudRealtimePullPending = false;
+            scheduleRealtimeCloudPull();
+          }
         }
-        const cloudIds = new Set(cloudTracks.map(track => track.id));
-        const localOnly = tracks.filter(track => !cloudIds.has(track.id));
-        tracks.splice(0, tracks.length, ...cloudTracks, ...localOnly);
-        currentIndex = -1;
-        renderLibrary($('#searchInput').value);
-        if (tracks.length) selectTrack(0, false);
-        await saveExternalTracks({ skipCloud:true });
-        cloudLastSyncedAt = Date.now();
-        updateCloudUI();
-        $('#cloudStatusText').textContent = `${rows?.length || 0} ${rows?.length === 1 ? 'трек загружен' : 'треков загружено'} из облака. Последняя синхронизация: ${new Date(cloudLastSyncedAt).toLocaleTimeString()}.`;
-      } catch (error) {
-        console.error('Cloud sync error:', error);
-        cloudSetStatus('Ошибка синхронизации', error.message || 'Проверь SQL-настройки и Storage buckets.', false);
-        toast(error.message || 'Не удалось загрузить облачную медиатеку');
-        throw error;
-      } finally {
-        cloudPulling = false;
-      }
+      })();
+      try { return await cloudPullPromise; }
+      finally { cloudPullPromise = null; }
+    }
+
+    function scheduleRealtimeCloudPull() {
+      clearTimeout(cloudRealtimePullTimer);
+      cloudRealtimePullTimer = setTimeout(() => {
+        if (!cloudClient || !cloudUser) return;
+        if (cloudPulling || cloudPushInProgress) { cloudRealtimePullPending = true; return; }
+        pullCloudLibrary().catch(() => {});
+      }, 650);
+    }
+
+    function ensureCloudRealtimeSubscription() {
+      if (!cloudClient || !cloudUser?.id) return;
+      const userId = cloudUser.id;
+      if (cloudRealtimeChannel && cloudRealtimeUserId === userId) return;
+      if (cloudRealtimeChannel) cloudClient.removeChannel(cloudRealtimeChannel).catch(() => {});
+      cloudRealtimeUserId = userId;
+      cloudRealtimeChannel = cloudClient.channel(`lunowawe-library:${userId}`)
+        .on('postgres_changes', {
+          event:'*', schema:'public', table:'muse_tracks', filter:`user_id=eq.${userId}`
+        }, () => scheduleRealtimeCloudPull())
+        .subscribe(status => {
+          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+            console.warn('LUNOWAWE realtime unavailable; manual/foreground sync remains active.');
+          }
+        });
     }
 
     async function initializeCloud() {
@@ -2226,30 +3100,34 @@
       if (!cloudConfigured) { updateCloudUI(); return; }
       try {
         cloudClient = window.supabase.createClient(config.url, config.anonKey, {
-          auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+          auth: { detectSessionInUrl: false, persistSession: true, autoRefreshToken: true }
         });
-        const callbackError = new URLSearchParams(window.location.search).get('error_description') || new URLSearchParams(window.location.hash.slice(1)).get('error_description');
-        if (callbackError) setLoginGateStatus(`Telegram не завершил вход: ${callbackError}`, true);
         const { data, error } = await cloudClient.auth.getSession();
         if (error) throw error;
         cloudSession = data.session;
         cloudUser = data.session?.user || null;
-        updateCloudUI();
-        if (cloudUser) {
-          await pullCloudLibrary();
-          // Upload any device-only tracks after the first Telegram sign-in.
-          // The cloud rows are merged first, so existing cloud records are not overwritten by an empty local cache.
-          await uploadLibraryToCloud();
-        }
         cloudClient.auth.onAuthStateChange((_event, session) => {
           cloudSession = session;
           cloudUser = session?.user || null;
           updateCloudUI();
-          // Initial load and explicit sign-in already trigger a pull; avoid racing duplicate reads here.
         });
+
+        // Telegram-only product: verify the current Mini App launch on the server every time.
+        // A persisted Supabase session is not enough to switch Telegram identities safely.
+        if (telegramApp?.initData) {
+          await cloudSignInTelegram({ silent: true });
+        } else {
+          if (cloudSession) {
+            await cloudClient.auth.signOut({ scope: 'local' });
+          }
+          cloudSession = null;
+          cloudUser = null;
+          updateCloudUI();
+        }
       } catch (error) {
         console.error('Supabase initialization:', error);
         cloudSetStatus('Не удалось подключить Supabase', error.message || 'Проверь URL и публичный ключ.', false);
+        setLoginGateStatus(error.message || 'Не удалось подключить облако.', true);
       }
     }
 
@@ -2263,7 +3141,7 @@
     $('#cloudTelegramSignInBtn').addEventListener('click', cloudSignInTelegram);
     $('#cloudSyncBtn').addEventListener('click', async () => {
       cloudBusy(true);
-      try { await pullCloudLibrary(); await uploadLibraryToCloud(); toast('Облачная медиатека обновлена'); }
+      try { await pullCloudLibrary(); await uploadLibraryToCloud(); await pullCloudLibrary(); toast('Облачная медиатека обновлена'); }
       catch (error) { cloudSetStatus('Ошибка синхронизации', error.message || 'Не удалось синхронизировать данные.', false); toast(error.message || 'Ошибка синхронизации'); }
       finally { cloudBusy(false); }
     });
@@ -2309,6 +3187,7 @@
     $('#fullShuffleBtn').addEventListener('click', () => $('#shuffleBtn').click());
     $('#fullRepeatBtn').addEventListener('click', () => $('#repeatBtn').click());
     $('#fullLikeBtn').addEventListener('click', () => $('#likeBtn').click());
+    $('#shareTrackBtn').addEventListener('click', shareCurrentTrack);
     $('#lyricsToggleBtn').addEventListener('click', openLyricsPanel);
     $('#lyricsSearchBtn').addEventListener('click', searchLyricsForCurrentTrack);
     $('#lyricsEditBtn').addEventListener('click', editLyricsManually);
@@ -2349,12 +3228,50 @@
     });
     $('#searchInput').addEventListener('input', event => {
       if (event.target.value && currentView !== 'search') setView('search');
-      else renderLibrary(event.target.value);
+      if (currentView === 'search') {
+        clearTimeout(discoveryTimer);
+        const value = event.target.value;
+        discoveryTimer = setTimeout(() => searchMusicCatalog(value), 420);
+      } else renderLibrary(event.target.value);
     });
-    $('#viewAll').addEventListener('click', () => setView('library'));
+    $('#discoveryFilters').addEventListener('click', event => {
+      const filterButton = event.target.closest('[data-catalog-filter]');
+      if (!filterButton) return;
+      discoveryFilter = filterButton.dataset.catalogFilter;
+      document.querySelectorAll('[data-catalog-filter]').forEach(button => button.classList.toggle('active', button === filterButton));
+      renderDiscoveryResults();
+    });
+    $('#viewAll').addEventListener('click', async () => { if (currentView === 'library' && cloudUser) { try { await pullCloudLibrary(); toast('Медиатека обновлена'); } catch (_) {} } else setView('library'); });
     $('#queueBtn').addEventListener('click', () => toast(tracks.length ? `В медиатеке ${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}` : 'Очередь пока пуста'));
     document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
     $('#albumGrid').addEventListener('click', event => {
+      const likeButton = event.target.closest('[data-like-index]');
+      if (likeButton) {
+        event.preventDefault(); event.stopPropagation();
+        const index = Number(likeButton.dataset.likeIndex);
+        if (tracks[index]) {
+          tracks[index].liked = !tracks[index].liked;
+          saveExternalTracks();
+          if (currentView === 'favorites') renderLibrary(''); else renderLibrary($('#searchInput').value);
+          tgHaptic('light');
+        }
+        return;
+      }
+      const shareButton = event.target.closest('[data-share-index]');
+      if (shareButton) {
+        event.preventDefault(); event.stopPropagation();
+        shareTrackToTelegram(tracks[Number(shareButton.dataset.shareIndex)], shareButton);
+        return;
+      }
+      const deleteButton = event.target.closest('[data-delete-index]');
+      if (deleteButton) {
+        event.preventDefault(); event.stopPropagation();
+        const index = Number(deleteButton.dataset.deleteIndex);
+        const confirmDelete = accepted => { if (accepted) deleteTrackAt(index); };
+        if (telegramApp?.showConfirm) telegramApp.showConfirm('Удалить трек из медиатеки на всех устройствах?', confirmDelete);
+        else confirmDelete(window.confirm('Удалить трек из медиатеки на всех устройствах?'));
+        return;
+      }
       const coverButton = event.target.closest('[data-cover-index]');
       if (coverButton) {
         pendingCoverIndex = Number(coverButton.dataset.coverIndex);
@@ -2364,6 +3281,12 @@
       const card = event.target.closest('.user-track');
       if (card) { selectTrack(Number(card.dataset.index)); return; }
       if (event.target.closest('[data-demo]')) toast('Это пример оформления. Добавь свои треки, чтобы слушать музыку.');
+    });
+    $('#albumGrid').addEventListener('keydown', event => {
+      if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('library-track-row')) {
+        event.preventDefault();
+        selectTrack(Number(event.target.dataset.index));
+      }
     });
     document.querySelectorAll('.mix-card').forEach(card => card.addEventListener('click', () => {
       if (!tracks.length) { toast('Добавь музыку — и создай своё настроение'); return; }
@@ -2375,7 +3298,7 @@
     function seekCurrentTrack(value) {
       const track = tracks[currentIndex];
       const percent = Number(value) / 100;
-      if (track?.type === 'local' && Number.isFinite(audio.duration)) audio.currentTime = audio.duration * percent;
+      if (isAudioSourceTrack(track) && Number.isFinite(audio.duration)) audio.currentTime = audio.duration * percent;
       else if (track?.type === 'youtube' && ytPlayer && externalDuration) ytPlayer.seekTo(externalDuration * percent, true);
       else if (track?.type === 'soundcloud' && scWidget && externalDuration) scWidget.seekTo(externalDuration * percent * 1000);
       else if (track?.type === 'spotify' && track.spotifyKind === 'episode' && spotifyController && externalDuration) spotifyController.seek(Math.floor(externalDuration * percent));
@@ -2409,6 +3332,16 @@
       }
       if (event.key === 'Escape' && $('#addDialog').open) $('#addDialog').close();
       else if (event.key === 'Escape' && $('#fullPlayer').classList.contains('open')) closeFullPlayer();
+    });
+
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && cloudUser && cloudClient && !cloudPulling) {
+        pullCloudLibrary().catch(() => {});
+      }
+    });
+    telegramApp?.onEvent?.('activated', () => {
+      if (cloudUser && cloudClient && !cloudPulling) pullCloudLibrary().catch(() => {});
     });
 
     renderLibrary();
