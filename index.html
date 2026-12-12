@@ -1044,247 +1044,7 @@
       *,*::before,*::after { scroll-behavior:auto!important;transition:none!important;animation:none!important; }
     }
 
-
-
-    /* EXACT HOME SCREEN REFERENCE — Lunowawe Telegram Mini App */
-    :root {
-      --ref-bg:#080809;
-      --ref-panel:#17171a;
-      --ref-ink:#f0eff4;
-      --ref-muted:#898791;
-      --ref-line:rgba(255,255,255,.085);
-    }
-    body.telegram-mode { background:var(--ref-bg)!important;color:var(--ref-ink); }
-    body.telegram-mode .app { background:var(--ref-bg); }
-    body.telegram-mode main {
-      padding-top:calc(53px + var(--tg-content-safe-area-inset-top, env(safe-area-inset-top,0px)));
-      padding-left:max(14px,var(--tg-content-safe-area-inset-left,0px));
-      padding-right:max(14px,var(--tg-content-safe-area-inset-right,0px));
-      padding-bottom:calc(var(--player-h) + 82px + 34px + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));
-    }
-    body.telegram-mode .topbar {
-      display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:42px 40px;
-      gap:1px 10px;margin-bottom:20px;align-items:center;
-    }
-    body.telegram-mode .crumb {
-      grid-column:1;grid-row:1;display:flex;align-items:center;gap:0;min-width:0;
-      color:#f0eff4;font-size:21px;font-weight:600;letter-spacing:-.04em;
-    }
-    body.telegram-mode .crumb::before {
-      content:"";display:block;flex:0 0 29px;width:29px;height:29px;margin-right:10px;
-      background:url('assets/reference/lunowawe-sparkle.svg') center/contain no-repeat;
-      filter:none;vertical-align:0;
-    }
-    body.telegram-mode .crumb-brand { color:#f0eff4;font-size:21px;line-height:1;font-weight:590;letter-spacing:-.045em;text-transform:none; }
-    body.telegram-mode .crumb b { display:none; }
-    body.telegram-mode .top-actions { display:contents; }
-    body.telegram-mode .search {
-      grid-column:1 / -1;grid-row:2;display:flex;align-items:center;gap:12px;
-      width:auto;min-width:0;height:40px;padding:0 14px 0 15px;border-radius:999px;
-      background:#17171a;border:1px solid rgba(255,255,255,.035);box-shadow:none;
-    }
-    body.telegram-mode .search-leading { width:19px;height:19px;flex:none;color:#9a96a5; }
-    body.telegram-mode .search input {
-      flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;background:transparent;
-      color:#f1eff5;font-size:12px;letter-spacing:0;outline:0;
-    }
-    body.telegram-mode .search input::placeholder { color:#797783;opacity:1; }
-    body.telegram-mode .search input::-webkit-search-cancel-button { display:none; }
-    body.telegram-mode .search-wave {
-      display:grid!important;place-items:center;flex:0 0 25px;width:25px;height:27px;
-      margin:0;padding:0;border:0;background:transparent;color:#aaa6b5;border-radius:0;
-    }
-    body.telegram-mode .search-wave svg { width:19px;height:19px; }
-    body.telegram-mode .profile-top {
-      grid-column:2;grid-row:1;display:grid;place-items:center;width:36px;height:36px;
-      min-width:36px;padding:0;overflow:hidden;border:0;border-radius:50%;background:transparent;color:#f0eff4;
-    }
-    body.telegram-mode .profile-top img { display:block;width:36px;height:36px;border-radius:50%;object-fit:cover; }
-    body.telegram-mode .profile-top.cloud-connected { outline:1px solid rgba(255,255,255,.17);outline-offset:2px; }
-
-    body.telegram-mode .hero {
-      position:relative;display:block;isolation:isolate;overflow:hidden;
-      width:100%;height:181px;min-height:181px;margin:0 0 25px;padding:0;
-      border:1px solid rgba(255,255,255,.035);border-radius:19px;
-      background:linear-gradient(110deg,#121216 0%,#111116 49%,#17161d 100%);
-      box-shadow:none;
-    }
-    body.telegram-mode .hero::after { display:none!important; }
-    body.telegram-mode #heroUpload { display:none!important; }
-    body.telegram-mode .hero::before {
-      content:"";position:absolute;z-index:0;inset:0;
-      z-index:1;background:linear-gradient(90deg,#121216 0%,rgba(18,18,22,.98) 37%,rgba(18,18,22,.47) 64%,rgba(18,18,22,.06) 100%);
-      pointer-events:none;
-    }
-    body.telegram-mode .hero-copy {
-      position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:flex-start;flex-direction:column;
-      width:62%;height:100%;padding:23px 18px 14px;
-    }
-    body.telegram-mode .eyebrow { margin:0 0 9px;color:#aaa6b2;font-size:9px;font-weight:650;letter-spacing:.18em;line-height:1.2; }
-    body.telegram-mode .hero h1 {
-      margin:0;color:#eeedf2;font-size:23px;font-weight:520;line-height:1.08;letter-spacing:-.045em;
-    }
-    body.telegram-mode .hero-chevron { display:inline-block;margin-left:4px;color:#a6a1ae;font-size:26px;font-weight:300;vertical-align:-1px; }
-    body.telegram-mode .hero p {
-      margin:8px 0 0;max-width:155px;color:#8f8c98;font-size:10px;line-height:1.35;letter-spacing:-.01em;
-    }
-    body.telegram-mode .hero-play {
-      display:grid;place-items:center;width:36px;height:36px;min-height:36px;min-width:36px;
-      margin-top:auto;padding:0;border:0;border-radius:50%;background:#e8e7ed;color:#111115;
-      box-shadow:none;cursor:pointer;
-    }
-    body.telegram-mode .hero-play svg { width:17px;height:17px;margin-left:2px; }
-    body.telegram-mode .hero-play:active { transform:scale(.96); }
-    body.telegram-mode .hero-art {
-      position:absolute;z-index:0;top:0;right:0;bottom:0;left:auto;width:56%;height:100%;min-height:0;
-      margin:0;opacity:1;background:url('assets/reference/hero-moon.webp') center/cover no-repeat;
-      border:0;border-radius:0;filter:none;
-    }
-    body.telegram-mode .hero-disc { display:none!important; }
-    body.telegram-mode .hero-dots {
-      position:absolute;z-index:3;right:18px;bottom:18px;display:flex;align-items:center;gap:5px;
-    }
-    body.telegram-mode .hero-dots i { display:block;width:5px;height:5px;border-radius:50%;background:#45434d; }
-    body.telegram-mode .hero-dots i.active { background:#e2e0e7; }
-
-    body.telegram-mode .section { margin-bottom:25px; }
-    body.telegram-mode .section-head { display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px; }
-    body.telegram-mode .section-title { margin:0;color:#efedf3;font-size:17px;font-weight:650;line-height:1.2;letter-spacing:-.035em; }
-    body.telegram-mode .section-sub { display:none!important; }
-    body.telegram-mode .text-link { color:#e0dee6;font-size:11px;font-weight:450;white-space:nowrap;letter-spacing:-.02em; }
-    body.telegram-mode .mix-grid {
-      display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;margin-right:-14px;padding:0 14px 2px 0;
-      scrollbar-width:none;scroll-snap-type:x mandatory;
-    }
-    body.telegram-mode .mix-grid::-webkit-scrollbar { display:none; }
-    body.telegram-mode .mix-card {
-      display:flex;flex:0 0 95px;min-width:95px;flex-direction:column;align-items:stretch;gap:7px;
-      padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;scroll-snap-align:start;
-    }
-    body.telegram-mode .mix-card:hover { transform:none;border:0;background:transparent;box-shadow:none; }
-    body.telegram-mode .mix-art {
-      position:relative;width:95px;height:95px;aspect-ratio:1/1;overflow:hidden;isolation:isolate;
-      display:block;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:#17171b;
-      box-shadow:none;
-    }
-    body.telegram-mode .mix-art img { display:block;width:100%;height:100%;object-fit:cover; }
-    body.telegram-mode .mix-art::before { display:none!important; }
-    body.telegram-mode .mix-art > svg { display:none; }
-    body.telegram-mode .mix-play {
-      position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:16px;height:16px;
-      color:#f5f4f8;filter:drop-shadow(0 1px 3px #000);pointer-events:none;
-    }
-    body.telegram-mode .mix-play svg { display:block;width:14px;height:14px; }
-    body.telegram-mode .mix-title { overflow:hidden;color:#f0eef4;font-size:11px;font-weight:520;line-height:1.25;white-space:nowrap;text-overflow:ellipsis; }
-    body.telegram-mode .mix-desc { margin-top:1px;color:#898691;font-size:9px;line-height:1.2; }
-    body.telegram-mode .mix-arrow { display:none; }
-    body.telegram-mode .mix-view-all { cursor:default; }
-    body.telegram-mode #mixSection { margin-bottom:12px; }
-
-    body.telegram-mode #recentSection { margin-top:0; }
-    body.telegram-mode #recentSection .section-head { margin-bottom:11px; }
-    body.telegram-mode #recentSection .section-title { font-size:17px; }
-    body.telegram-mode #recentSection .album-grid.track-list { display:flex;flex-direction:column;gap:3px; }
-    body.telegram-mode #recentSection .library-track-row {
-      display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;
-      min-height:46px;padding:4px 1px;border:0;border-radius:0;background:transparent;
-    }
-    body.telegram-mode #recentSection .library-row-cover { width:46px;height:42px;overflow:hidden;border-radius:8px;background:#19191d; }
-    body.telegram-mode #recentSection .library-row-cover-img { width:100%;height:100%;object-fit:cover; }
-    body.telegram-mode #recentSection .library-row-cover-fallback { color:#d5d2dc;font-size:13px; }
-    body.telegram-mode #recentSection .library-row-info { min-width:0; }
-    body.telegram-mode #recentSection .library-row-title { overflow:hidden;color:#eeecf2;font-size:11px;font-weight:580;line-height:1.25;white-space:nowrap;text-overflow:ellipsis; }
-    body.telegram-mode #recentSection .library-row-artist { margin-top:4px;color:#85828d;font-size:9px;line-height:1.2; }
-    body.telegram-mode #recentSection .library-row-source { display:none; }
-    body.telegram-mode #recentSection .library-row-actions { display:flex;align-items:center;gap:0; }
-    body.telegram-mode #recentSection .library-row-actions .row-action { display:none; }
-    body.telegram-mode #recentSection .library-row-actions .row-more { display:grid;place-items:center;width:26px;height:30px;border:0;background:transparent;color:#aaa6b2; }
-    body.telegram-mode #recentSection .library-row-actions .row-more svg { width:17px;height:17px; }
-    body.telegram-mode .reference-preview-tracks { display:flex;flex-direction:column;gap:3px; }
-    body.telegram-mode .reference-preview-tracks[hidden] { display:none!important; }
-    body.telegram-mode .reference-track {
-      display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;
-      min-height:46px;padding:4px 1px;cursor:pointer;
-    }
-    body.telegram-mode .reference-track img { display:block;width:46px;height:42px;border-radius:8px;object-fit:cover; }
-    body.telegram-mode .reference-track-meta { min-width:0; }
-    body.telegram-mode .reference-track-name { overflow:hidden;color:#eeecf2;font-size:11px;font-weight:580;line-height:1.25;white-space:nowrap;text-overflow:ellipsis; }
-    body.telegram-mode .reference-track-artist { margin-top:4px;color:#85828d;font-size:9px;line-height:1.2; }
-    body.telegram-mode .explicit-mark { display:inline-grid;place-items:center;width:10px;height:10px;margin-left:3px;border:1px solid #8e8a96;border-radius:1px;color:#c5c2cb;font-size:7px;font-weight:650;line-height:1;vertical-align:1px; }
-    body.telegram-mode .reference-track-more { color:#aaa6b2;font-size:13px;letter-spacing:1px; }
-    body.telegram-mode #emptyState { margin-top:8px; }
-
-    body.telegram-mode .player {
-      position:fixed;z-index:9;left:9px;right:18px;bottom:calc(54px + 34px + 16px + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));
-      display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center;gap:0 12px;
-      width:auto;height:50px;min-height:50px;padding:5px 13px;border:1px solid rgba(255,255,255,.09);
-      border-radius:26px;background:rgba(22,22,25,.97);box-shadow:0 8px 24px rgba(0,0,0,.32);backdrop-filter:blur(22px);
-    }
-    body.telegram-mode .now-playing { display:flex;align-items:center;gap:10px;min-width:0;height:100%;cursor:pointer; }
-    body.telegram-mode .now-cover { flex:0 0 32px;width:32px;height:32px;overflow:hidden;border-radius:8px;background:#202025;color:transparent; }
-    body.telegram-mode .now-cover:not(.has-cover) { background-image:url('assets/reference/player-4aem.webp');background-size:cover;background-position:center; }
-    body.telegram-mode .now-cover img { display:block;width:100%;height:100%;object-fit:cover; }
-    body.telegram-mode .now-meta { min-width:0; }
-    body.telegram-mode .now-title { max-width:min(43vw,180px);overflow:hidden;color:#efedf4;font-size:11px;font-weight:550;line-height:1.2;white-space:nowrap;text-overflow:ellipsis; }
-    body.telegram-mode .now-artist { margin-top:3px;color:#898691;font-size:9px;line-height:1.1; }
-    body.telegram-mode .like-btn { display:none; }
-    body.telegram-mode .controls { display:block;grid-column:2;grid-row:1;min-width:0; }
-    body.telegram-mode .control-row { display:flex;align-items:center;justify-content:flex-end;gap:17px; }
-    body.telegram-mode .control-row .ctrl { display:none; }
-    body.telegram-mode .control-row #playBtn,body.telegram-mode .control-row #nextBtn { display:grid;width:22px;height:26px;min-width:22px;place-items:center;padding:0;border:0;background:transparent;color:#f0eef4; }
-    body.telegram-mode .control-row #playBtn { background:transparent;color:#e9e7ee; }
-    body.telegram-mode .control-row #playBtn svg,body.telegram-mode .control-row #nextBtn svg { width:17px;height:17px; }
-    body.telegram-mode .control-row #nextBtn svg { width:16px;height:16px; }
-    body.telegram-mode .progress-row { display:none!important; }
-    body.telegram-mode .player-right { display:none!important; }
-    body.telegram-mode .mobile-nav {
-      display:flex;position:fixed;z-index:10;left:0;right:0;bottom:calc(41px + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));
-      height:54px;padding:0 9px;justify-content:space-around;align-items:center;
-      background:rgba(8,8,9,.985);border-top:0;box-shadow:none;backdrop-filter:blur(18px);
-    }
-    body.telegram-mode .mobile-nav button {
-      position:relative;display:flex;flex:1;min-width:0;height:50px;min-height:50px;
-      flex-direction:column;align-items:center;justify-content:center;gap:4px;
-      padding:0;border:0;background:transparent;color:#77747f;font-size:9px;font-weight:450;line-height:1.1;
-    }
-    body.telegram-mode .mobile-nav button svg { display:block;width:18px;height:18px; }
-    body.telegram-mode .mobile-nav button.active { color:#efedf4; }
-    body.telegram-mode .mobile-nav button.active::before { display:none; }
-    body.telegram-mode .mobile-nav button:active { opacity:.75; }
-
-    @media (max-width:380px) {
-      body.telegram-mode main { padding-left:13px;padding-right:13px; }
-      body.telegram-mode .hero { height:174px;min-height:174px; }
-      body.telegram-mode .hero-copy { padding-left:16px; }
-      body.telegram-mode .mix-card { flex-basis:91px;min-width:91px; }
-      body.telegram-mode .mix-art { width:91px;height:91px; }
-    }
-    @media (min-width:761px) {
-      body.telegram-mode main { margin:0;padding:30px max(26px,calc((100vw - 900px)/2));max-width:100%; }
-      body.telegram-mode .topbar { max-width:860px;margin:0 auto 24px; }
-      body.telegram-mode .hero,body.telegram-mode .section { max-width:860px;margin-left:auto;margin-right:auto; }
-      body.telegram-mode .hero { height:220px;min-height:220px; }
-      body.telegram-mode .mix-grid { margin-right:0;padding-right:0; }
-      body.telegram-mode .mix-card { flex-basis:150px;min-width:150px; }
-      body.telegram-mode .mix-art { width:150px;height:150px; }
-      body.telegram-mode .mobile-nav { display:none; }
-      body.telegram-mode .player { left:0;right:0;bottom:0;height:var(--player-h);border-radius:0; }
-    }
-
-  
-
-    /* Final pixel adjustments from the user's exact reference screenshot */
-    @media (max-width:760px) {
-      body.telegram-mode .topbar { grid-template-columns:minmax(0,1fr) 36px; }
-      body.telegram-mode #cloudTopButton { width:30px;height:30px;min-width:30px;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none; }
-      body.telegram-mode #profileAvatarPhoto { display:block;width:30px;height:30px;border:0;border-radius:50%;object-fit:cover; }
-      body.telegram-mode .mix-art { border:0!important;border-radius:15px; }
-      body.telegram-mode .player { bottom:calc(54px + 16px + 16px + var(--tg-content-safe-area-inset-bottom,env(safe-area-inset-bottom,0px))); }
-      body.telegram-mode .now-playing { gap:14px; }
-      body.telegram-mode .now-cover { flex-basis:35px;width:35px;height:35px;border-radius:8px; }
-      body.telegram-mode .now-cover:not(.has-cover) { background-position:center;background-size:cover; }
-    }
-</style>
+  </style>
 </head>
 <body>
   <section class="login-gate" id="loginGate" hidden aria-label="Вход в LUNOWAWE">
@@ -1319,27 +1079,22 @@
 
     <main>
       <header class="topbar">
-        <div class="crumb"><span class="crumb-brand">Lunowawe</span><b id="crumbTitle">Главная</b></div>
+        <div class="crumb"><span class="crumb-brand">Lunowawe</span><b id="crumbTitle">Слушать</b></div>
         <div class="top-actions">
-          <div class="search">
-            <svg class="search-leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
-            <input id="searchInput" type="search" placeholder="Поиск музыки, артистов..." autocomplete="off" />
-            <button class="icon-button search-wave" id="uploadTop" type="button" title="Добавить музыку" aria-label="Добавить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10v4M7 6v12M11 3v18M15 7v10M19 9v6M22 11v2" stroke-linecap="round"/></svg></button>
-          </div>
-          <button class="icon-button profile-top" id="cloudTopButton" type="button" title="Аккаунт и облачная медиатека" aria-label="Аккаунт и облачная медиатека"><img id="profileAvatarPhoto" src="assets/reference/profile-avatar.webp" alt="Профиль" /></button>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Найти трек или исполнителя" autocomplete="off" /></label>
+          <button class="icon-button" id="uploadTop" title="Добавить музыку"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg></button>
+          <button class="icon-button" id="cloudTopButton" title="Аккаунт и облачная медиатека" aria-label="Аккаунт и облачная медиатека"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg></button>
         </div>
       </header>
 
       <section class="hero" id="hero">
-        <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-copy">
           <div class="eyebrow">ТВОЯ ВОЛНА</div>
-          <h1>Спокойный<br>вечер <span class="hero-chevron">›</span></h1>
-          <p>Плейлист, созданный<br>специально для тебя</p>
-          <button class="hero-play" id="heroPlayBtn" type="button" aria-label="Воспроизвести твою волну"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7z"/></svg></button>
-          <button class="primary-btn" id="heroUpload" type="button" hidden>Добавить музыку</button>
+          <h1>Спокойный<br>вечер</h1>
+          <p>Музыка, которая подходит именно этому моменту.</p>
+          <button class="primary-btn" id="heroUpload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Добавить музыку</button>
         </div>
-        <div class="hero-dots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
+        <div class="hero-art" aria-hidden="true"><div class="hero-disc"><span>LUNOWAWE</span></div></div>
       </section>
 
       <section class="external-stage" id="externalStage" hidden>
@@ -1379,43 +1134,43 @@
         <p class="section-sub" style="margin-top:12px">Полное воспроизведение доступно через официальные плееры и каталоги, где правообладатель разрешил потоковую передачу. Spotify, Apple Music и VK могут требовать подписку или вход.</p>
       </section>
 
-      <section class="section" id="mixSection">
-        <div class="section-head"><div><h2 class="section-title">Рекомендации</h2></div><span class="text-link mix-view-all">Все ›</span></div>
-        <div class="mix-grid">
-          <div class="mix-card" data-mix="focus"><div class="mix-art"><img src="assets/reference/playlist-phonk.webp" alt="" loading="lazy"></div><div><div class="mix-title">Phonk Vibes</div><div class="mix-desc">Плейлист</div></div></div>
-          <div class="mix-card" data-mix="night"><div class="mix-art"><img src="assets/reference/playlist-night-drive.webp" alt="" loading="lazy"></div><div><div class="mix-title">Night Drive</div><div class="mix-desc">Плейлист</div></div></div>
-          <div class="mix-card" data-mix="energy"><div class="mix-art"><img src="assets/reference/playlist-dreamcore.webp" alt="" loading="lazy"></div><div><div class="mix-title">Dreamcore</div><div class="mix-desc">Плейлист</div></div></div>
-          <div class="mix-card" data-mix="anime"><div class="mix-art"><img src="assets/reference/playlist-anime.webp" alt="" loading="lazy"></div><div><div class="mix-title">anime</div><div class="mix-desc">Плейлист</div></div></div>
-        </div>
-      </section>
-
       <section class="section" id="recentSection">
-        <div class="section-head"><div><h2 class="section-title" id="mainSectionTitle">Недавно прослушанные</h2><p class="section-sub" id="mainSectionSub"></p></div><button class="text-link" id="viewAll">Все ›</button></div>
-        <div class="album-grid" id="albumGrid"></div>
-        <div class="reference-preview-tracks" id="referencePreviewTracks" hidden>
-          <div class="reference-track" data-preview-track><img src="assets/reference/track-4aem.webp" alt=""><div class="reference-track-meta"><div class="reference-track-name">4ÆM <span class="explicit-mark">E</span></div><div class="reference-track-artist">Playboi Carti</div></div><span class="reference-track-more">•••</span></div>
-          <div class="reference-track" data-preview-track><img src="assets/reference/track-i-know.webp" alt=""><div class="reference-track-meta"><div class="reference-track-name">I KNOW ? <span class="explicit-mark">E</span></div><div class="reference-track-artist">Playboi Carti</div></div><span class="reference-track-more">•••</span></div>
-          <div class="reference-track" data-preview-track><img src="assets/reference/track-teleporting.webp" alt=""><div class="reference-track-meta"><div class="reference-track-name">teleporting</div><div class="reference-track-artist">Lil Uzi Vert</div></div><span class="reference-track-more">•••</span></div>
+        <div class="section-head"><div><h2 class="section-title" id="mainSectionTitle">Недавно добавленное</h2><p class="section-sub" id="mainSectionSub">Небольшая подборка для хорошего настроения</p></div><button class="text-link" id="viewAll">Вся медиатека ↗</button></div>
+        <div class="album-grid" id="albumGrid">
+          <div class="album-card" data-demo="0"><div class="cover cover-1"><div class="orb"></div><div class="cover-label">after<br>hours</div><div class="cover-mini">volume 01</div></div><div class="album-name">After Hours</div><div class="album-artist">The Weeknd · Альбом</div></div>
+          <div class="album-card" data-demo="1"><div class="cover cover-2"><div class="orb"></div><div class="cover-label">soft<br>focus</div><div class="cover-mini">a little collection</div></div><div class="album-name">Soft Focus</div><div class="album-artist">Разные исполнители · Микс</div></div>
+          <div class="album-card" data-demo="2"><div class="cover cover-3"><div class="orb"></div><div class="cover-label">blue<br>room</div><div class="cover-mini">side a</div></div><div class="album-name">Blue Room</div><div class="album-artist">Ambient Works · Альбом</div></div>
+          <div class="album-card" data-demo="3"><div class="cover cover-4"><div class="orb"></div><div class="cover-label">golden<br>hour</div><div class="cover-mini">sunset tapes</div></div><div class="album-name">Golden Hour</div><div class="album-artist">Summer Archive · Плейлист</div></div>
+          <div class="album-card" data-demo="4"><div class="cover cover-5"><div class="orb"></div><div class="cover-label">slow<br>motion</div><div class="cover-mini">№ 05</div></div><div class="album-name">Slow Motion</div><div class="album-artist">Night Drive · Микс</div></div>
         </div>
         <div class="empty-state" id="emptyState"><b>Здесь пока тихо</b><span>Добавь трек по ссылке или загрузи музыку с компьютера.</span></div>
+      </section>
+
+      <section class="section" id="mixSection">
+        <div class="section-head"><div><h2 class="section-title">Рекомендации</h2><p class="section-sub">Подборки под разное настроение</p></div></div>
+        <div class="mix-grid">
+          <div class="mix-card" data-mix="focus"><div class="mix-art" style="background:linear-gradient(145deg,#d5c7e8,#8777ab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg></div><div><div class="mix-title">Тихий фокус</div><div class="mix-desc">Плейлист</div></div><div class="mix-arrow">↗</div></div>
+          <div class="mix-card" data-mix="night"><div class="mix-art" style="background:linear-gradient(145deg,#34445f,#171f32)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></div><div><div class="mix-title">После полуночи</div><div class="mix-desc">Город не спит</div></div><div class="mix-arrow">↗</div></div>
+          <div class="mix-card" data-mix="energy"><div class="mix-art" style="background:linear-gradient(145deg,#f4a16e,#df4e61)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11Z"/></svg></div><div><div class="mix-title">На подъёме</div><div class="mix-desc">Поймать свой ритм</div></div><div class="mix-arrow">↗</div></div>
+        </div>
       </section>
     </main>
   </div>
 
-  <nav class="mobile-nav"><button class="active" data-view="home"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.8 10.2a1 1 0 0 0-.3.8V21h7v-6h5v6h7v-10a1 1 0 0 0-.3-.8L12 3Z"/></svg>Главная</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z"/></svg>Обзор</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 19V9M10 19V5M15 19v-7M20 19V3"/></svg>Библиотека</button><button data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Избранное</button></nav>
+  <nav class="mobile-nav"><button class="active" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/></svg>Слушать</button><button data-view="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>Поиск</button><button data-view="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16M4 10h16M4 15h11M4 20h11"/></svg>Медиатека</button><button data-view="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>Любимые</button></nav>
 
   <footer class="player">
     <div class="now-playing" id="nowPlayingOpen" title="Открыть полноэкранный плеер">
       <div class="now-cover" id="nowCover">m.</div>
-      <div class="now-meta"><div class="now-title" id="nowTitle">4ÆM</div><div class="now-artist" id="nowArtist">Playboi Carti</div></div>
+      <div class="now-meta"><div class="now-title" id="nowTitle">Выбери свой трек</div><div class="now-artist" id="nowArtist">Твоя музыка ждёт</div></div>
       <button class="like-btn" id="likeBtn" title="В избранное"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
     </div>
     <div class="controls">
       <div class="control-row">
         <button class="ctrl" id="shuffleBtn" title="Перемешать"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 14 4 4-4 4M2 3h2.5a5 5 0 0 1 4 2l7 10a5 5 0 0 0 4 2H22M18 2l4 4-4 4M2 21h2.5a5 5 0 0 0 4-2l1.5-2"/></svg></button>
         <button class="ctrl" id="prevBtn" title="Предыдущий"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg></button>
-        <button class="ctrl play" id="playBtn" title="Воспроизвести"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
-        <button class="ctrl" id="nextBtn" title="Следующий"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m7 4 13 8-13 8z"/></svg></button>
+        <button class="ctrl play" id="playBtn" title="Воспроизвести"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7z"/></svg></button>
+        <button class="ctrl" id="nextBtn" title="Следующий"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg></button>
         <button class="ctrl" id="repeatBtn" title="Повтор"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/></svg></button>
       </div>
       <div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"/><span id="duration">0:00</span></div>
@@ -2131,7 +1886,7 @@
       if (currentView === 'favorites') {
         $('#mainSectionTitle').textContent = 'Любимые треки';
         $('#mainSectionSub').textContent = `${tracks.filter(track => track.liked).length} в избранном`;
-        $('#viewAll').textContent = 'Все ›';
+        $('#viewAll').textContent = 'Вся медиатека ↗';
       } else if (currentView === 'library') {
         $('#mainSectionTitle').textContent = 'Моя медиатека';
         $('#mainSectionSub').textContent = `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}${cloudUser ? ' · синхронизировано' : ' · на устройстве'}`;
@@ -2140,8 +1895,8 @@
         $('#mainSectionTitle').textContent = 'Результаты поиска';
         $('#mainSectionSub').textContent = query ? `По запросу «${filter}»` : 'Начни вводить название или исполнителя';
       } else {
-        $('#mainSectionTitle').textContent = currentView === 'home' ? 'Недавно прослушанные' : 'Недавно добавленное';
-        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} в твоей коллекции` : '';
+        $('#mainSectionTitle').textContent = 'Недавно добавленное';
+        $('#mainSectionSub').textContent = tracks.length ? `${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'} в твоей коллекции` : 'Твоя музыкальная история начнётся здесь';
       }
 
       let visible = tracks.map((track, index) => ({ ...track, index }));
@@ -2161,7 +1916,6 @@
             <div class="library-row-cover">${cover}<span class="library-row-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m8 5 11 7-11 7z"/></svg></span></div>
             <div class="library-row-info"><div class="library-row-title">${escapeHtml(track.name || 'Без названия')}</div><div class="library-row-artist">${escapeHtml(track.artist || track.source || 'Без исполнителя')}</div><div class="library-row-source">${source}${track.cloudPlaceholder ? ' · файл в облаке' : ''}</div></div>
             <div class="library-row-actions">
-              <button class="row-action row-more" type="button" data-menu-index="${track.index}" aria-label="Действия с треком" title="Действия с треком"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
               <button class="row-action ${track.liked ? 'liked' : ''}" type="button" data-like-index="${track.index}" aria-label="${track.liked ? 'Убрать из избранного' : 'В избранное'}" title="В избранное"><svg viewBox="0 0 24 24" fill="${track.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg></button>
               <button class="row-action" type="button" data-share-index="${track.index}" aria-label="Отправить в Telegram" title="Отправить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button>
               <button class="row-action danger" type="button" data-delete-index="${track.index}" aria-label="Удалить трек" title="Удалить"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m3 4v5m6-5v5"/></svg></button>
@@ -2180,47 +1934,12 @@
         }).join('');
       }
 
-      const showReferencePreview = currentView === 'home' && tracks.length === 0;
-      $('#referencePreviewTracks').hidden = !showReferencePreview;
-      $('#emptyState').style.display = (visible.length || showReferencePreview) ? 'none' : 'block';
-      if (!visible.length && !showReferencePreview) {
+      $('#emptyState').style.display = visible.length ? 'none' : 'block';
+      if (!visible.length) {
         $('#emptyState').innerHTML = `<b>${currentView === 'favorites' ? 'Пока нет любимых треков' : currentView === 'library' ? 'Медиатека пока пуста' : 'Здесь пока тихо'}</b><span>${currentView === 'favorites' ? 'Отмечай сердечком то, что хочется переслушивать.' : 'Добавь музыку или найди её в каталоге.'}</span>`;
       }
       $('#mixSection').style.display = currentView === 'favorites' || currentView === 'search' || currentView === 'library' ? 'none' : '';
       if (currentView === 'home') $('#recentSection').style.display = '';
-    }
-
-    function openTrackActions(index, trigger) {
-      const track = tracks[index];
-      if (!track) return;
-      if (telegramApp?.showPopup) {
-        telegramApp.showPopup({
-          title: track.name || 'Трек',
-          message: track.artist || 'LUNOWAWE',
-          buttons: [
-            { id: 'favorite', type: 'default', text: track.liked ? 'Убрать из избранного' : 'В избранное' },
-            { id: 'share', type: 'default', text: 'Отправить в Telegram' },
-            { id: 'delete', type: 'destructive', text: 'Удалить' }
-          ]
-        }, action => {
-          if (action === 'favorite') {
-            track.liked = !track.liked;
-            saveExternalTracks();
-            renderLibrary($('#searchInput').value);
-            tgHaptic('light');
-            toast(track.liked ? 'Добавлено в избранное' : 'Удалено из избранного');
-          } else if (action === 'share') {
-            shareTrackToTelegram(track, trigger);
-          } else if (action === 'delete') {
-            const confirmDelete = accepted => { if (accepted) deleteTrackAt(index); };
-            if (telegramApp?.showConfirm) telegramApp.showConfirm('Удалить трек из медиатеки на всех устройствах?', confirmDelete);
-            else confirmDelete(window.confirm('Удалить трек из медиатеки на всех устройствах?'));
-          }
-        });
-      } else {
-        selectTrack(index, false);
-        openFullPlayer();
-      }
     }
 
     function escapeHtml(str) {
@@ -2374,7 +2093,7 @@
     function updatePlayButton() {
       const track = tracks[currentIndex];
       const isPaused = track && !isAudioSourceTrack(track) ? !externalPlaying : audio.paused;
-      $('#playIcon').innerHTML = track ? (isPaused ? icons.play : icons.pause) : icons.pause;
+      $('#playIcon').innerHTML = isPaused ? icons.play : icons.pause;
       $('#fullPlayIcon').innerHTML = isPaused ? icons.play : icons.pause;
     }
 
@@ -3673,14 +3392,6 @@
     // Cloud account controls
     $('#cloudAccountButton').addEventListener('click', openCloudDialog);
     $('#cloudTopButton').addEventListener('click', openCloudDialog);
-    $('#heroPlayBtn').addEventListener('click', () => {
-      if (!tracks.length) { toast('Добавь музыку — и начни слушать'); return; }
-      if (currentIndex < 0) selectTrack(0, true);
-      else $('#playBtn').click();
-    });
-    $('#referencePreviewTracks').addEventListener('click', event => {
-      if (event.target.closest('[data-preview-track]')) toast('Это пример оформления. Добавь свои треки, чтобы слушать музыку.');
-    });
     $('#closeCloudDialog').addEventListener('click', () => $('#cloudDialog').close());
     $('#cloudDialog').addEventListener('close', updateTelegramBackButton);
     $('#cloudDialog').addEventListener('click', event => { if (event.target === $('#cloudDialog')) $('#cloudDialog').close(); });
@@ -3792,12 +3503,6 @@
     $('#queueBtn').addEventListener('click', () => toast(tracks.length ? `В медиатеке ${tracks.length} ${tracks.length === 1 ? 'трек' : 'треков'}` : 'Очередь пока пуста'));
     document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => setView(button.dataset.view)));
     $('#albumGrid').addEventListener('click', event => {
-      const menuButton = event.target.closest('[data-menu-index]');
-      if (menuButton) {
-        event.preventDefault(); event.stopPropagation();
-        openTrackActions(Number(menuButton.dataset.menuIndex), menuButton);
-        return;
-      }
       const likeButton = event.target.closest('[data-like-index]');
       if (likeButton) {
         event.preventDefault(); event.stopPropagation();
